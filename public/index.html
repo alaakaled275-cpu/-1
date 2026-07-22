@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA — نظام تأثير الهالة | لوحة التشغيل الداخلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Arabic:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+<style>
+/* ============================================================
+   NEXORA — نظام تأثير الهالة — DESIGN SYSTEM
+   مُشتق حرفيًا من نظام ألوان وهوية Nexora Checkout Intelligence Report
+   ============================================================ */
+:root{
+  --bg:#ffffff;
+  --bg-soft:#FAFAFA;
+  --surface:#F4F4F7;
+  --surface-2:#EEEEF2;
+  --ink:#0B0B0E;
+  --ink-soft:#54545F;
+  --ink-faint:#96969F;
+  --line:#E6E6EC;
+  --line-soft:#F0F0F3;
+  --accent:#3452FF;
+  --accent-ink:#1F35C4;
+  --accent-soft:#EDF0FF;
+  --accent-glow:rgba(52,82,255,.35);
+  --amber:#E8963C;
+  --amber-soft:#FCF3E7;
+  --red:#D9534F;
+  --red-soft:#FBEBEA;
+  --green:#1E9A6B;
+  --green-soft:#E9F7F1;
+  --cover:#0A0A0D;
+  --shadow-sm:0 1px 2px rgba(10,10,15,.05), 0 1px 1px rgba(10,10,15,.03);
+  --shadow-md:0 16px 32px -12px rgba(10,10,15,.14);
+  --shadow-lg:0 36px 70px -20px rgba(10,10,15,.26);
+  --r-sm:10px; --r-md:16px; --r-lg:26px; --r-xl:34px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --serif:'Noto Serif Arabic', ui-serif, Georgia, serif;
+  --sans:'IBM Plex Sans Arabic', ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+  --sidebar-w:272px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+}
+body{
+  margin:0; background:var(--bg-soft); color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,p,ul,ol{margin:0; padding:0;}
+ul,ol{list-style:none;}
+button{font-family:inherit; cursor:pointer;}
+input,select,textarea{font-family:inherit; font-size:inherit;}
+a{color:inherit; text-decoration:none;}
+::selection{background:var(--accent); color:#fff;}
+.num{font-variant-numeric:tabular-nums;}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;
+}
+svg{display:block;}
+.icon{stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar{width:9px; height:9px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#D8D8E2; border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:#BFBFCC;}
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+.nx-app{display:flex; min-height:100vh;}
+
+/* ---------- sidebar ---------- */
+.nx-sidebar{
+  width:var(--sidebar-w); flex-shrink:0; background:var(--cover); color:#fff;
+  position:fixed; top:0; bottom:0; right:0; display:flex; flex-direction:column;
+  overflow-y:auto; z-index:200;
+}
+.nx-sidebar::-webkit-scrollbar-thumb{background:#2A2A32;}
+.nx-side-glow{position:absolute; width:420px; height:420px; border-radius:50%; filter:blur(90px); opacity:.5; pointer-events:none; background:radial-gradient(circle,var(--accent-glow),transparent 70%); top:-160px; right:-160px;}
+.nx-brand{position:relative; padding:28px 24px 22px; border-bottom:1px solid rgba(255,255,255,.09);}
+.nx-brand-mark{display:flex; align-items:center; gap:10px; font-family:var(--sans); font-weight:700; font-size:16px; letter-spacing:.02em;}
+.nx-brand-mark .dot{width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(52,82,255,.28); flex-shrink:0;}
+.nx-brand-sub{font-family:var(--serif); font-style:italic; font-weight:400; font-size:13.5px; color:#9FB0FF; margin-top:8px;}
+.nx-brand-tag{margin-top:14px; display:inline-flex; align-items:center; gap:8px; font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#8B8B98; border:1px solid rgba(255,255,255,.14); padding:5px 11px; border-radius:100px;}
+
+.nx-nav{position:relative; padding:18px 14px; flex:1;}
+.nx-nav-group{margin-bottom:6px;}
+.nx-nav-label{font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#63636F; padding:14px 12px 6px;}
+.nx-nav-item{
+  display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:11px; margin-bottom:2px;
+  color:#B7B7C2; font-size:13.5px; font-weight:500; transition:background .25s var(--ease), color .25s var(--ease); position:relative;
+  width:100%; text-align:right; background:none; border:none; font-family:inherit; cursor:pointer;
+}
+.nx-nav-item svg{width:17px; height:17px; flex-shrink:0; opacity:.85;}
+.nx-nav-item:hover{background:rgba(255,255,255,.06); color:#fff;}
+.nx-nav-item.active{background:var(--accent); color:#fff;}
+.nx-nav-item.active svg{opacity:1;}
+.nx-nav-badge{margin-right:auto; font-size:10px; font-weight:700; background:rgba(255,255,255,.12); color:#D6DBFF; padding:2px 7px; border-radius:100px;}
+.nx-nav-item.active .nx-nav-badge{background:rgba(255,255,255,.22); color:#fff;}
+
+.nx-sidebar-foot{position:relative; padding:16px 20px 22px; border-top:1px solid rgba(255,255,255,.09);}
+.nx-foot-label{font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#63636F; margin-bottom:10px;}
+.nx-viewer-pills{display:flex; gap:6px; flex-wrap:wrap;}
+.nx-vpill{font-size:11.5px; font-weight:600; padding:6px 12px; border-radius:100px; border:1px solid rgba(255,255,255,.14); color:#B7B7C2; transition:all .2s var(--ease);}
+.nx-vpill.active{background:var(--accent); border-color:var(--accent); color:#fff;}
+.nx-vpill:hover:not(.active){border-color:rgba(255,255,255,.34); color:#fff;}
+
+/* ---------- main ---------- */
+.nx-main{flex:1; margin-right:var(--sidebar-w); min-width:0;}
+.nx-topbar{
+  position:sticky; top:0; z-index:100; background:rgba(250,250,250,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line); padding:20px 40px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+}
+.nx-topbar-title{font-family:var(--serif); font-weight:560; font-size:23px; color:var(--ink);}
+.nx-topbar-eyebrow{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
+.nx-topbar-eyebrow::before{content:""; width:18px; height:1px; background:var(--accent);}
+.nx-topbar-actions{display:flex; align-items:center; gap:10px;}
+
+.nx-view{display:none; padding:36px 40px 90px; max-width:1360px;}
+.nx-view.active{display:block; animation:nxFadeIn .4s var(--ease);}
+@keyframes nxFadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+@media (max-width:980px){
+  .nx-sidebar{transform:translateX(105%); transition:transform .3s var(--ease); box-shadow:var(--shadow-lg);}
+  .nx-sidebar.open{transform:translateX(0);}
+  .nx-main{margin-right:0;}
+  .nx-topbar, .nx-view{padding-left:20px; padding-right:20px;}
+  .nx-menu-btn{display:flex !important;}
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.nx-btn{
+  display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; padding:10px 18px;
+  border-radius:100px; border:1px solid transparent; transition:all .2s var(--ease); white-space:nowrap;
+}
+.nx-btn svg{width:15px; height:15px;}
+.nx-btn-primary{background:var(--accent); color:#fff; box-shadow:0 8px 20px -8px rgba(52,82,255,.55);}
+.nx-btn-primary:hover{background:var(--accent-ink);}
+.nx-btn-outline{background:var(--bg); border-color:var(--line); color:var(--ink);}
+.nx-btn-outline:hover{border-color:var(--ink-faint);}
+.nx-btn-ghost{background:transparent; color:var(--ink-soft);}
+.nx-btn-ghost:hover{background:var(--surface); color:var(--ink);}
+.nx-btn-danger{background:var(--red-soft); color:#B23A36;}
+.nx-btn-danger:hover{background:#F6D9D8;}
+.nx-btn-sm{padding:7px 13px; font-size:12.5px;}
+.nx-btn:disabled{opacity:.45; cursor:not-allowed;}
+.nx-menu-btn{display:none; align-items:center; justify-content:center; width:38px; height:38px; border-radius:10px; background:var(--bg); border:1px solid var(--line);}
+
+/* ============================================================
+   CARDS / CHIPS / SHARED
+   ============================================================ */
+.nx-card{background:var(--bg); border:1px solid var(--line); border-radius:var(--r-lg); padding:26px; box-shadow:var(--shadow-sm);}
+.nx-card-title{font-family:var(--serif); font-weight:560; font-size:17px; margin-bottom:4px;}
+.nx-card-sub{font-size:12.5px; color:var(--ink-faint);}
+
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:.03em; padding:5px 11px; border-radius:100px;}
+.chip-accent{background:var(--accent-soft); color:var(--accent-ink);}
+.chip-amber{background:var(--amber-soft); color:#96631E;}
+.chip-red{background:var(--red-soft); color:#B23A36;}
+.chip-green{background:var(--green-soft); color:#157A54;}
+.chip-neutral{background:var(--surface); color:var(--ink-soft);}
+.chip-dot{width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0;}
+
+.nx-divider{height:1px; background:var(--line); border:0; margin:28px 0;}
+.nx-eyebrow{display:inline-flex; align-items:center; gap:9px; font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:14px;}
+.nx-eyebrow::before{content:""; width:18px; height:1px; background:var(--accent);}
+.nx-section-head{margin-bottom:28px;}
+.nx-section-head h2{font-family:var(--serif); font-weight:560; font-size:24px; color:var(--ink); margin-bottom:8px;}
+.nx-section-head p{font-size:13.5px; color:var(--ink-soft); line-height:1.7; max-width:720px;}
+
+.nx-grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+.nx-grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+.nx-grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+@media (max-width:1100px){.nx-grid-3{grid-template-columns:1fr 1fr;} .nx-grid-4{grid-template-columns:1fr 1fr;}}
+@media (max-width:640px){.nx-grid-2,.nx-grid-3,.nx-grid-4{grid-template-columns:1fr;}}
+
+/* KPI cards */
+.nx-kpi{background:var(--bg); border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; box-shadow:var(--shadow-sm); position:relative; overflow:hidden;}
+.nx-kpi .k-label{font-size:11.5px; color:var(--ink-faint); font-weight:600; margin-bottom:10px;}
+.nx-kpi .k-val{font-family:var(--serif); font-size:34px; font-weight:560; color:var(--ink); line-height:1;}
+.nx-kpi .k-val span{font-size:16px; color:var(--ink-faint); font-weight:400;}
+.nx-kpi .k-trend{margin-top:10px; font-size:11.5px; display:flex; align-items:center; gap:5px;}
+
+/* empty state */
+.nx-empty{text-align:center; padding:60px 30px; border:1.5px dashed var(--line); border-radius:var(--r-lg); background:var(--bg);}
+.nx-empty svg{width:38px; height:38px; color:var(--ink-faint); margin:0 auto 16px;}
+.nx-empty h3{font-family:var(--serif); font-size:18px; font-weight:560; margin-bottom:8px;}
+.nx-empty p{font-size:13px; color:var(--ink-soft); max-width:380px; margin:0 auto 20px; line-height:1.7;}
+
+/* method stepper (mirrors report's "you-are-here" motif) */
+.nx-stepper{display:flex; align-items:center; gap:0; flex-wrap:wrap; row-gap:8px;}
+.nx-stepper .st-item{display:flex; align-items:center; gap:6px; padding-left:12px; margin-left:12px; position:relative;}
+.nx-stepper .st-item:not(:last-child)::before{content:""; position:absolute; left:-1px; top:50%; transform:translateY(-50%); width:1px; height:9px; background:var(--line);}
+.nx-stepper .st-dot{width:6px; height:6px; border-radius:50%; background:var(--line); flex-shrink:0;}
+.nx-stepper .st-label{font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}
+.nx-stepper .st-item.active .st-dot{background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+.nx-stepper .st-item.active .st-label{color:var(--accent-ink);}
+.nx-stepper .st-item.done .st-dot{background:var(--green);}
+.nx-stepper .st-item.done .st-label{color:var(--ink-soft);}
+
+/* gauge */
+.nx-gauge-wrap{display:flex; align-items:center; gap:16px;}
+.nx-gauge-num{font-family:var(--serif); font-size:20px; font-weight:560; fill:var(--ink);}
+.nx-gauge-den{font-family:var(--sans); font-size:10px; fill:var(--ink-faint);}
+
+/* funnel */
+.nx-funnel{display:flex; align-items:flex-end; gap:14px; height:180px; padding-top:10px;}
+.nx-funnel-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:10px;}
+.nx-funnel-bar{width:100%; max-width:56px; background:linear-gradient(180deg,var(--accent),#7C93FF); border-radius:10px 10px 4px 4px; transition:height 1s var(--ease); min-height:4px;}
+.nx-funnel-n{font-family:var(--serif); font-size:17px; font-weight:600;}
+.nx-funnel-lbl{font-size:10.5px; color:var(--ink-faint); font-weight:600; text-align:center; line-height:1.4;}
+
+/* ladder / rule rows (ml-row inspired) */
+.nx-ladder{max-width:760px;}
+.nx-lrow{display:grid; grid-template-columns:40px 1fr; column-gap:16px; position:relative; padding-bottom:26px;}
+.nx-lrow:last-child{padding-bottom:0;}
+.nx-lline{position:absolute; right:19px; top:38px; bottom:-2px; width:1.5px; background:var(--line);}
+.nx-lrow:last-child .nx-lline{display:none;}
+.nx-lic{width:40px; height:40px; border-radius:11px; background:var(--bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--accent); flex-shrink:0; box-shadow:var(--shadow-sm); position:relative; z-index:1;}
+.nx-lic svg{width:17px; height:17px;}
+.nx-ltitle{font-family:var(--serif); font-size:15.5px; font-weight:560; margin-bottom:4px; padding-top:7px;}
+.nx-ldesc{font-size:12.5px; color:var(--ink-soft); line-height:1.65;}
+
+/* tables */
+.nx-table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--bg);}
+table.nx-table{width:100%; border-collapse:collapse; min-width:640px;}
+.nx-table th{text-align:right; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); padding:14px 18px; border-bottom:1px solid var(--line); background:var(--bg-soft); white-space:nowrap;}
+.nx-table td{padding:14px 18px; border-bottom:1px solid var(--line-soft); font-size:13px; vertical-align:middle;}
+.nx-table tr:last-child td{border-bottom:none;}
+.nx-table tbody tr{transition:background .15s var(--ease); cursor:pointer;}
+.nx-table tbody tr:hover{background:var(--bg-soft);}
+.nx-tname{font-weight:600; color:var(--ink);}
+.nx-tsub{font-size:11.5px; color:var(--ink-faint); margin-top:2px;}
+
+/* forms */
+.nx-field{margin-bottom:16px;}
+.nx-field label{display:block; font-size:12px; font-weight:600; color:var(--ink-soft); margin-bottom:7px;}
+.nx-field input[type=text], .nx-field input[type=date], .nx-field input[type=number], .nx-field select, .nx-field textarea{
+  width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:11px; background:var(--bg-soft); color:var(--ink); font-size:13.5px; transition:border-color .2s var(--ease);
+}
+.nx-field input:focus, .nx-field select:focus, .nx-field textarea:focus{border-color:var(--accent); outline:none; background:#fff;}
+.nx-field textarea{resize:vertical; min-height:70px; font-family:var(--sans);}
+.nx-field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+@media (max-width:520px){.nx-field-row{grid-template-columns:1fr;}}
+.nx-hint{font-size:11px; color:var(--ink-faint); margin-top:6px; line-height:1.5;}
+
+/* checklist */
+.nx-check{display:flex; align-items:flex-start; gap:12px; padding:14px 0; border-bottom:1px solid var(--line-soft);}
+.nx-check:last-child{border-bottom:none;}
+.nx-check input[type=checkbox]{width:20px; height:20px; margin-top:1px; accent-color:var(--accent); flex-shrink:0; cursor:pointer;}
+.nx-check-body{flex:1; min-width:0;}
+.nx-check-title{font-size:13.5px; font-weight:600; color:var(--ink);}
+.nx-check-title.done{color:var(--ink-faint); text-decoration:line-through;}
+.nx-check-desc{font-size:12px; color:var(--ink-soft); margin-top:4px; line-height:1.6;}
+
+/* modal */
+.nx-overlay{position:fixed; inset:0; background:rgba(10,10,14,.5); backdrop-filter:blur(3px); z-index:1000; display:none; align-items:flex-start; justify-content:center; padding:40px 20px; overflow-y:auto;}
+.nx-overlay.open{display:flex;}
+.nx-modal{background:var(--bg); border-radius:var(--r-lg); width:100%; max-width:680px; box-shadow:var(--shadow-lg); overflow:hidden; margin:auto;}
+.nx-modal-head{display:flex; align-items:center; justify-content:space-between; padding:22px 26px; border-bottom:1px solid var(--line);}
+.nx-modal-head h3{font-family:var(--serif); font-size:19px; font-weight:560;}
+.nx-modal-close{width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; background:var(--surface); color:var(--ink-soft); flex-shrink:0;}
+.nx-modal-close:hover{background:var(--line);}
+.nx-modal-body{padding:24px 26px; max-height:70vh; overflow-y:auto;}
+.nx-modal-foot{padding:18px 26px; border-top:1px solid var(--line); display:flex; justify-content:flex-end; gap:10px; background:var(--bg-soft);}
+
+/* client detail modal tabs */
+.nx-dtabs{display:flex; gap:4px; padding:0 26px; border-bottom:1px solid var(--line); overflow-x:auto;}
+.nx-dtab{padding:14px 6px; font-size:12.5px; font-weight:600; color:var(--ink-faint); border-bottom:2px solid transparent; white-space:nowrap; margin-left:20px; background:none; border-top:none; border-left:none; border-right:none; font-family:inherit; cursor:pointer;}
+.nx-dtab.active{color:var(--accent-ink); border-bottom-color:var(--accent);}
+.nx-dpanel{display:none;}
+.nx-dpanel.active{display:block;}
+
+/* toast */
+.nx-toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:13px 22px; border-radius:100px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); z-index:2000; opacity:0; pointer-events:none; transition:all .35s var(--ease); display:flex; align-items:center; gap:9px;}
+.nx-toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.nx-toast svg{width:16px; height:16px; color:var(--green); flex-shrink:0;}
+
+/* action-needed list */
+.nx-alert-item{display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:14px; background:var(--amber-soft); margin-bottom:10px;}
+.nx-alert-item.red{background:var(--red-soft);}
+.nx-alert-item svg{width:18px; height:18px; color:#96631E; flex-shrink:0;}
+.nx-alert-item.red svg{color:#B23A36;}
+.nx-alert-txt{flex:1; font-size:12.5px; line-height:1.6;}
+.nx-alert-txt b{font-weight:700;}
+
+/* glossary */
+.nx-gloss-row{display:grid; grid-template-columns:1fr 30px 1fr; align-items:center; gap:14px; padding:14px 4px; border-bottom:1px solid var(--line-soft);}
+.nx-gloss-row:last-child{border-bottom:none;}
+.nx-gloss-old{color:var(--ink-faint); font-size:13px; text-decoration:line-through; text-align:left;}
+.nx-gloss-new{color:var(--ink); font-weight:600; font-size:13px;}
+.nx-gloss-arrow{color:var(--accent); text-align:center;}
+
+/* IP chips */
+.nx-ip-chip{display:inline-flex; align-items:center; gap:6px; background:var(--accent-soft); color:var(--accent-ink); font-family:var(--serif); font-weight:560; font-size:13px; padding:9px 16px; border-radius:100px; margin:0 6px 10px 0;}
+
+/* activity */
+.nx-activity{display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line-soft);}
+.nx-activity:last-child{border-bottom:none;}
+.nx-activity-dot{width:7px; height:7px; border-radius:50%; background:var(--accent); margin-top:6px; flex-shrink:0;}
+.nx-activity-txt{font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
+.nx-activity-txt b{color:var(--ink); font-weight:600;}
+.nx-activity-time{font-size:10.5px; color:var(--ink-faint); margin-top:2px;}
+
+/* rule cards */
+.nx-rule{display:flex; gap:16px; align-items:flex-start; padding:18px; border:1px solid var(--line); border-radius:16px; margin-bottom:12px; background:var(--bg);}
+.nx-rule-if{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); flex-shrink:0; width:56px; padding-top:2px;}
+.nx-rule-body{flex:1; font-size:13px; color:var(--ink-soft); line-height:1.7;}
+.nx-rule-body b{color:var(--ink); font-weight:600;}
+
+/* SOP card */
+.nx-sop{border:1px solid var(--line); border-radius:18px; padding:22px; background:var(--bg); margin-bottom:16px;}
+.nx-sop-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+.nx-sop-num{width:34px; height:34px; border-radius:10px; background:var(--surface); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:600; font-size:14px; color:var(--ink-soft); flex-shrink:0;}
+.nx-sop-title{font-family:var(--serif); font-weight:560; font-size:15.5px;}
+.nx-sop-goal{font-size:12px; color:var(--ink-faint); margin-top:2px;}
+.nx-sop-steps{margin-top:12px; padding-right:0;}
+.nx-sop-steps li{display:flex; gap:10px; font-size:12.5px; color:var(--ink-soft); line-height:1.6; padding:6px 0;}
+.nx-sop-steps li::before{content:"—"; color:var(--ink-faint); flex-shrink:0;}
+.nx-sop-foot{margin-top:12px; padding-top:12px; border-top:1px solid var(--line-soft); font-size:12px; color:var(--ink-soft);}
+.nx-sop-foot b{color:var(--ink);}
+
+/* progress bar (small, e.g. trial countdown) */
+.nx-pbar{height:8px; background:var(--surface-2); border-radius:100px; overflow:hidden;}
+.nx-pbar-fill{height:100%; background:linear-gradient(90deg,var(--accent),#7C93FF); border-radius:100px; transition:width .8s var(--ease);}
+
+/* avatar */
+.nx-avatar{width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; flex-shrink:0;}
+.nx-avatar.alaa{background:var(--accent);}
+.nx-avatar.abdo{background:var(--amber);}
+
+@media print{.nx-sidebar,.nx-topbar-actions{display:none;}}
+
+/* flow diagram (horizontal framework reference) */
+.nx-flow{display:flex; align-items:stretch; gap:0; overflow-x:auto; padding:6px 2px 16px;}
+.nx-flow-step{flex:0 0 auto; min-width:132px; background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:16px 16px; text-align:center; transition:border-color .25s var(--ease);}
+.nx-flow-step:hover{border-color:var(--accent);}
+.nx-flow-step .fn{font-family:var(--serif); font-size:11px; color:var(--ink-faint); margin-bottom:6px;}
+.nx-flow-step .ft{font-size:12.5px; font-weight:700; color:var(--ink);}
+.nx-flow-step.current{border-color:var(--accent); background:var(--accent-soft);}
+.nx-flow-step.current .ft{color:var(--accent-ink);}
+.nx-flow-arrow{flex:0 0 auto; width:30px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);}
+.nx-flow-arrow svg{width:16px; height:16px;}
+
+/* comparison panel (current vs potential) */
+.nx-cmp{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+@media (max-width:640px){.nx-cmp{grid-template-columns:1fr;}}
+.nx-cmp-panel{border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--bg);}
+.nx-cmp-head{padding:12px 18px; border-bottom:1px solid var(--line); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;}
+.nx-cmp-panel.now .nx-cmp-head{color:var(--ink-faint); background:var(--bg-soft);}
+.nx-cmp-panel.next .nx-cmp-head{color:var(--accent-ink); background:var(--accent-soft);}
+.nx-cmp-body{padding:16px 18px; font-size:12.5px; color:var(--ink-soft); line-height:1.7;}
+
+/* infra checklist item (stage3) */
+.nx-infra{display:flex; align-items:center; gap:14px; padding:16px; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; background:var(--bg);}
+.nx-infra-n{width:30px; height:30px; border-radius:9px; background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:700; color:var(--ink-soft); flex-shrink:0;}
+.nx-infra-body{flex:1; min-width:0;}
+.nx-infra-title{font-size:13.5px; font-weight:600;}
+.nx-infra-desc{font-size:11.5px; color:var(--ink-faint); margin-top:3px; line-height:1.6;}
+.nx-infra-select{flex-shrink:0;}
+.nx-infra-select select{font-size:12px; font-weight:600; border-radius:100px; padding:7px 12px; border:1px solid var(--line); background:var(--bg-soft);}
+
+/* score dots for stage4.3 (1-5) */
+.nx-score{display:flex; gap:5px;}
+.nx-score-dot{width:22px; height:22px; border-radius:7px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; color:var(--ink-faint); cursor:pointer; transition:all .15s var(--ease);}
+.nx-score-dot.on{background:var(--accent); color:#fff;}
+
+/* trend pill */
+.nx-trend{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:100px; cursor:pointer; border:1.5px solid var(--line); color:var(--ink-soft);}
+.nx-trend.up{background:var(--green-soft); color:#157A54; border-color:transparent;}
+.nx-trend.down{background:var(--red-soft); color:#B23A36; border-color:transparent;}
+.nx-trend.flat{background:var(--amber-soft); color:#96631E; border-color:transparent;}
+
+/* stat-mini for team split */
+.nx-teamrow{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line-soft);}
+.nx-teamrow:last-child{border-bottom:none;}
+.nx-teamrow .tinfo{flex:1;}
+.nx-teamrow .tname{font-size:13px; font-weight:700;}
+.nx-teamrow .trole{font-size:11px; color:var(--ink-faint);}
+.nx-teamrow .tcount{font-family:var(--serif); font-size:20px; font-weight:600;}
+
+/* client card (used across stage lists) */
+.nx-ccard{display:flex; align-items:center; gap:16px; padding:16px 18px; border:1px solid var(--line); border-radius:18px; background:var(--bg); margin-bottom:10px; transition:border-color .2s var(--ease), box-shadow .2s var(--ease); cursor:pointer;}
+.nx-ccard:hover{border-color:var(--accent); box-shadow:var(--shadow-sm);}
+.nx-ccard-main{flex:1; min-width:0;}
+.nx-ccard-name{font-size:14px; font-weight:700; color:var(--ink);}
+.nx-ccard-store{font-size:12px; color:var(--ink-faint); margin-top:2px;}
+.nx-ccard-mid{display:flex; align-items:center; gap:18px; flex-shrink:0;}
+.nx-ccard-progress{text-align:left; min-width:120px;}
+.nx-ccard-progress .lbl{font-size:10.5px; color:var(--ink-faint); margin-bottom:5px;}
+.nx-ccard-time{font-size:11px; color:var(--ink-faint); min-width:78px; text-align:left;}
+.nx-group-head{display:flex; align-items:center; gap:10px; margin:26px 0 12px;}
+.nx-group-head:first-child{margin-top:0;}
+.nx-group-head .gt{font-family:var(--serif); font-weight:600; font-size:15px;}
+.nx-group-head .gc{font-size:11px; color:var(--ink-faint); background:var(--surface); padding:3px 9px; border-radius:100px; font-weight:700;}
+
+/* ============================================================
+   DAILY FOLLOW-UP (الحضور والإرسال اليومي)
+   ============================================================ */
+.nx-daily-hero{background:linear-gradient(135deg,var(--cover),#17171d); color:#fff; border-radius:var(--r-xl); padding:30px 32px; position:relative; overflow:hidden; margin-bottom:24px;}
+.nx-daily-hero::before{content:""; position:absolute; width:340px; height:340px; border-radius:50%; filter:blur(90px); opacity:.45; background:radial-gradient(circle,var(--accent-glow),transparent 70%); top:-140px; left:-100px;}
+.nx-daily-hero-top{position:relative; display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:18px; margin-bottom:22px;}
+.nx-daily-date{font-family:var(--serif); font-size:24px; font-weight:560;}
+.nx-daily-sub{font-size:12.5px; color:#B7B7C2; margin-top:6px;}
+.nx-daily-big{position:relative; display:flex; align-items:center; gap:26px; flex-wrap:wrap;}
+.nx-daily-ring-wrap{flex-shrink:0; text-align:center;}
+.nx-daily-ring-num{font-family:var(--serif); font-size:15px; font-weight:600; fill:#fff;}
+.nx-daily-ring-den{font-size:9.5px; fill:#9494A0;}
+.nx-daily-target-lbl{font-size:10.5px; color:#9494A0; margin-top:6px;}
+.nx-daily-team{position:relative; display:flex; gap:14px; flex-wrap:wrap; flex:1;}
+.nx-attend-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:16px 18px; flex:1; min-width:230px;}
+.nx-attend-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+.nx-attend-name{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700;}
+.nx-attend-toggle{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; padding:6px 12px; border-radius:100px; border:1.5px solid rgba(255,255,255,.22); color:#D6D6DF; background:transparent; cursor:pointer; transition:all .2s var(--ease);}
+.nx-attend-toggle.on{background:var(--green); border-color:var(--green); color:#fff;}
+.nx-sent-row{display:flex; align-items:center; gap:8px;}
+.nx-sent-input{width:64px; padding:8px 10px; border-radius:9px; border:1px solid rgba(255,255,255,.2); background:rgba(0,0,0,.25); color:#fff; font-size:14px; text-align:center;}
+.nx-sent-btn{width:34px; height:34px; border-radius:9px; background:var(--accent); color:#fff; border:none; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.nx-sent-btn:hover{background:var(--accent-ink);}
+.nx-sent-lbl{font-size:10.5px; color:#9494A0; margin-right:auto;}
+.nx-attend-pbar{height:6px; background:rgba(255,255,255,.14); border-radius:100px; overflow:hidden; margin-top:10px;}
+.nx-attend-pbar-fill{height:100%; background:var(--accent); border-radius:100px; transition:width .5s var(--ease);}
+
+.nx-streak-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:22px;}
+.nx-streak-chip{flex:1; min-width:150px; background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow-sm);}
+.nx-streak-chip .sl{font-size:11px; color:var(--ink-faint); font-weight:600; margin-bottom:6px;}
+.nx-streak-chip .sv{font-family:var(--serif); font-size:22px; font-weight:600;}
+
+.nx-daily-row{display:grid; grid-template-columns:90px 1fr 1fr 90px 90px; gap:10px; align-items:center; padding:11px 14px; border-bottom:1px solid var(--line-soft); font-size:12.5px;}
+.nx-daily-row.head{font-size:10.5px; font-weight:700; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em;}
+.nx-daily-row:last-child{border-bottom:none;}
+@media (max-width:760px){.nx-daily-row{grid-template-columns:70px 1fr 1fr 70px;} .nx-daily-row > :last-child{display:none;}}
+
+/* time-budget chip on client cards */
+.nx-time-chip{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700; padding:4px 10px; border-radius:100px; white-space:nowrap;}
+.nx-time-chip.ok{background:var(--green-soft); color:#157A54;}
+.nx-time-chip.warn{background:var(--amber-soft); color:#96631E;}
+.nx-time-chip.over{background:var(--red-soft); color:#B23A36;}
+
+/* stage 5 — trial deep-dive */
+.nx-s5-daygrid{display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin:14px 0 18px;}
+.nx-s5-day{border:1.5px solid var(--line); border-radius:12px; padding:10px 6px; text-align:center; background:var(--bg-soft);}
+.nx-s5-day.filled{border-color:var(--accent); background:var(--accent-soft);}
+.nx-s5-day.current{box-shadow:0 0 0 2px var(--accent);}
+.nx-s5-day .dn{font-size:9.5px; color:var(--ink-faint); font-weight:700; text-transform:uppercase; margin-bottom:4px;}
+.nx-s5-day input{width:100%; border:none; background:transparent; text-align:center; font-family:var(--serif); font-weight:600; font-size:15px; color:var(--ink); padding:2px 0;}
+.nx-s5-day input:focus{outline:none;}
+@media (max-width:640px){.nx-s5-daygrid{grid-template-columns:repeat(4,1fr);}}
+.nx-s5-progress-wrap{display:flex; align-items:center; gap:14px; margin-bottom:6px;}
+.nx-s5-progress-txt{font-family:var(--serif); font-size:15px; font-weight:600; white-space:nowrap;}
+
+/* disabled placeholder field (report attachment — intentionally inert) */
+.nx-field-disabled{opacity:.55; position:relative;}
+.nx-field-disabled input{cursor:not-allowed; background:var(--surface) !important;}
+.nx-soon-tag{display:inline-flex; align-items:center; gap:5px; font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); background:var(--surface); padding:3px 9px; border-radius:100px; margin-right:8px;}
+</style>
+</head>
+<body>
+<div class="nx-app">
+
+  <!-- ============================================================
+       SIDEBAR
+       ============================================================ -->
+  <aside class="nx-sidebar" id="sidebar">
+    <div class="nx-side-glow"></div>
+    <div class="nx-brand">
+      <div class="nx-brand-mark"><span class="dot"></span> NEXORA</div>
+      <div class="nx-brand-sub">نظام تأثير الهالة</div>
+      <div class="nx-brand-tag">Internal · Nexora Team Only</div>
+    </div>
+
+    <nav class="nx-nav" id="navList">
+      <div class="nx-nav-group">
+        <div class="nx-nav-label">القيادة</div>
+        <button type="button" class="nx-nav-item active" data-view="dashboard">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>لوحة القيادة</span>
+        </button>
+        <button type="button" class="nx-nav-item" data-view="journey">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-3 3-1.5 4.5L15 9z"/></svg>
+          <span>رحلة العميل النفسية</span>
+        </button>
+        <button type="button" class="nx-nav-item" data-view="daily">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14h3M8 17h6"/></svg>
+          <span>المتابعة اليومية</span>
+          <span class="nx-nav-badge" id="badgeDaily">0/20</span>
+        </button>
+      </div>
+
+      <div class="nx-nav-group">
+        <div class="nx-nav-label">مسار تأثير الهالة</div>
+        <button type="button" class="nx-nav-item" data-view="stage1">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+          <span>المرحلة 1 · الانطباع الأول</span>
+          <span class="nx-nav-badge" id="badgeS1">0</span>
+        </button>
+        <button type="button" class="nx-nav-item" data-view="stage2">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h6M9 17h6M9 9h2"/></svg>
+          <span>المرحلة 2 · تجربة الاستشارة</span>
+          <span class="nx-nav-badge" id="badgeS2">0</span>
+        </button>
+        <button type="button" class="nx-nav-item" data-view="stage3">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+          <span>المرحلة 3 · نظام التشغيل</span>
+          <span class="nx-nav-badge" id="badgeS3">0</span>
+        </button>
+        <button type="button" class="nx-nav-item" data-view="stage4">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>المرحلة 4 · أخذ الثقة</span>
+          <span class="nx-nav-badge" id="badgeS4">0</span>
+        </button>
+        <button type="button" class="nx-nav-item" data-view="stage5">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>المرحلة 5 · التجربة المجانية (7 أيام)</span>
+          <span class="nx-nav-badge" id="badgeS5">0</span>
+        </button>
+      </div>
+
+      <div class="nx-nav-group">
+        <div class="nx-nav-label">الإدارة</div>
+        <button type="button" class="nx-nav-item" data-view="clients">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M15.5 20c.3-2.8 2-5 4.5-5.3"/></svg>
+          <span>قاعدة العملاء</span>
+        </button>
+      </div>
+
+      <div class="nx-nav-group">
+        <div class="nx-nav-label">المرجع الثابت</div>
+        <button type="button" class="nx-nav-item" data-view="glossary">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5v-18z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>
+          <span>قاموس اللغة الاستشارية</span>
+        </button>
+        <button type="button" class="nx-nav-item" data-view="identity">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16l-5.9 3.5L7.6 13l-5-4.4 6.6-.6L12 2z"/></svg>
+          <span>الهوية والملكية الفكرية</span>
+        </button>
+        <button type="button" class="nx-nav-item" data-view="sops">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>SOPs وقواعد القرار</span>
+        </button>
+      </div>
+
+      <div class="nx-nav-group">
+        <div class="nx-nav-label">التحليل</div>
+        <button type="button" class="nx-nav-item" data-view="metrics">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 21V9M9 21V3M15 21v-7M21 21V6"/></svg>
+          <span>المقاييس والتحليلات</span>
+        </button>
+        <button type="button" class="nx-nav-item" data-view="review">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14l2 2 4-4"/></svg>
+          <span>المراجعة الأسبوعية</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="nx-sidebar-foot">
+      <div class="nx-foot-label">أنت تشاهد كـ</div>
+      <div class="nx-viewer-pills" id="viewerPills">
+        <button class="nx-vpill active" data-owner="all">الكل</button>
+        <button class="nx-vpill" data-owner="alaa">علاء</button>
+        <button class="nx-vpill" data-owner="abdo">عبدالرحمن</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <main class="nx-main">
+    <div class="nx-topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="nx-menu-btn" id="menuBtn" aria-label="فتح القائمة">
+          <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div>
+          <div class="nx-topbar-eyebrow" id="topEyebrow">NEXORA OPERATING SYSTEM</div>
+          <div class="nx-topbar-title" id="topTitle">لوحة القيادة</div>
+        </div>
+      </div>
+      <div class="nx-topbar-actions">
+        <button class="nx-btn nx-btn-outline nx-btn-sm" id="exportBtn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+          نسخ احتياطي
+        </button>
+        <button class="nx-btn nx-btn-primary" id="addClientBtn">
+          <svg class="icon" viewBox="0 0 24 24" style="stroke:#fff;"><path d="M12 5v14M5 12h14"/></svg>
+          عميل جديد
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: DASHBOARD ================= -->
+    <section class="nx-view active" id="view-dashboard">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 00 · لوحة القيادة</div>
+        <h2>نظرة واحدة على كل نظام تأثير الهالة</h2>
+        <p>هذه هي الواجهة الوحيدة التي يحتاجها علاء وعبدالرحمن لمعرفة أين يقف كل عميل، وما الذي يحتاج إجراءً اليوم، وهل المنهجية تعمل فعليًا أم لا.</p>
+      </div>
+
+      <div class="nx-grid-4" id="kpiRow" style="margin-bottom:26px;"></div>
+
+      <div class="nx-grid-2" style="align-items:start; margin-bottom:26px;">
+        <div class="nx-card">
+          <div class="nx-card-title">قمع المراحل</div>
+          <div class="nx-card-sub">لقطة حيّة لعدد العملاء النشطين الآن في كل مرحلة — لتحليل معدلات التحويل التاريخية عبر كل العملاء، راجع قسم المقاييس</div>
+          <div class="nx-funnel" id="funnelChart"></div>
+        </div>
+        <div class="nx-card">
+          <div class="nx-card-title">توزيع الفريق</div>
+          <div class="nx-card-sub">من يتابع كم عميل الآن</div>
+          <div id="teamSplit" style="margin-top:18px;"></div>
+        </div>
+      </div>
+
+      <div class="nx-grid-2" style="align-items:start;">
+        <div class="nx-card">
+          <div class="nx-card-title">يحتاج إجراء اليوم</div>
+          <div class="nx-card-sub">مستحقات محسوبة تلقائيًا من تواريخ كل عميل</div>
+          <div id="actionNeeded" style="margin-top:16px;"></div>
+        </div>
+        <div class="nx-card">
+          <div class="nx-card-title">آخر الأنشطة</div>
+          <div class="nx-card-sub">سجل مباشر بكل تحديث على أي عميل</div>
+          <div id="activityFeed" style="margin-top:12px; max-height:340px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: DAILY FOLLOW-UP (الحضور والإرسال اليومي) ================= -->
+    <section class="nx-view" id="view-daily">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 00.1 · الانضباط اليومي</div>
+        <h2>المتابعة اليومية — الحضور والإرسال</h2>
+        <p>هذه هي المهمة الوحيدة التي لا يجوز تخطّيها أبدًا: إرسال أول تواصل إلى <b style="color:var(--ink);">20 عميلاً محتملاً</b> كل يوم عمل. كل شيء آخر في النظام مبني فوق هذا الرقم — بدونه لا يوجد عملاء جدد يدخلون المرحلة الأولى.</p>
+      </div>
+
+      <div class="nx-daily-hero" id="dailyHero"></div>
+
+      <div class="nx-streak-row" id="dailyStreakRow"></div>
+
+      <div class="nx-grid-2" style="align-items:start; margin-bottom:24px;">
+        <div class="nx-card">
+          <div class="nx-card-title">اتجاه الإرسال اليومي (آخر 14 يوم عمل)</div>
+          <div class="nx-card-sub" style="margin-bottom:6px;">الخط المنقّط يمثل الهدف اليومي — 20 رسالة</div>
+          <div style="height:230px; margin-top:14px;"><canvas id="dailySentChart"></canvas></div>
+        </div>
+        <div class="nx-card">
+          <div class="nx-card-title">مهام اليوم الأساسية</div>
+          <div class="nx-card-sub" style="margin-bottom:10px;">تُحدَّث تلقائيًا حسب بيانات اليوم أعلاه — لا تُعلَّم يدويًا</div>
+          <div id="dailyTasks"></div>
+        </div>
+      </div>
+
+      <div class="nx-card-title" style="margin-bottom:10px;">سجل الأيام السابقة</div>
+      <div class="nx-table-wrap">
+        <div class="nx-daily-row head">
+          <div>التاريخ</div><div>علاء</div><div>عبدالرحمن</div><div>الإجمالي</div><div>الهدف</div>
+        </div>
+        <div id="dailyHistory"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: CLIENT PSYCHOLOGY JOURNEY ================= -->
+    <section class="nx-view" id="view-journey">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 00 · الإطار المرجعي</div>
+        <h2>رحلة العميل النفسية</h2>
+        <p>هذه الأطر الثلاثة هي العمود الفقري لنظام تأثير الهالة. كل عميل — بغض النظر عن اسمه أو متجره — يمر بنفس التحولات النفسية. الهدف ليس تسريع القرار، بل تصميم كل خطوة بحيث تجعل الخطوة التالية أسهل.</p>
+      </div>
+
+      <div class="nx-card" style="margin-bottom:22px;">
+        <div class="nx-card-title">1 · التحول النفسي للعميل</div>
+        <div class="nx-card-sub" style="margin-bottom:6px;">من "لا يعرفنا" إلى "شريك طويل الأمد" — 13 حالة ذهنية متتابعة</div>
+        <div class="nx-flow" id="flowPsychology"></div>
+      </div>
+
+      <div class="nx-card" style="margin-bottom:22px;">
+        <div class="nx-card-title">2 · معمارية القرار</div>
+        <div class="nx-card-sub" style="margin-bottom:6px;">لا نترك العميل يقرر ما الخطوة التالية — نحن نصممها له في كل نقطة تواصل</div>
+        <div class="nx-flow" id="flowDecision"></div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-card-title">3 · القمع الكامل من أول تواصل حتى الاستشارة طويلة الأمد</div>
+        <div class="nx-card-sub" style="margin-bottom:6px;">هذا هو النظام التشغيلي الكامل الذي تُبنى عليه كل الأصول: الموقع، لينكدإن، واتساب، التقارير</div>
+        <div class="nx-flow" id="flowFull"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: STAGE 1 ================= -->
+    <section class="nx-view" id="view-stage1">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 01 · تصميم الانطباع الأول</div>
+        <h2>المرحلة الأولى — بناء الهالة قبل أي تحليل</h2>
+        <p>من لحظة رد العميل بـ"نعم" وحتى لحظة تسليم أول ملاحظة. هذه المرحلة لا علاقة لها بالتحليل التقني — هي مرحلة بناء الهالة فقط. الهدف النفسي المطلوب بالترتيب: فضول ← احترافية ← ثقة ← احترام ← "هذا مختلف" ← "أريد أن أسمع أكثر".</p>
+      </div>
+
+      <div class="nx-cmp" style="margin-bottom:26px;">
+        <div class="nx-cmp-panel now">
+          <div class="nx-cmp-head">الخطأ الشائع</div>
+          <div class="nx-cmp-body">إرسال التقرير أو الفيديو أو الرابط مباشرة بعد رد "نعم". هذا يضع العميل في موقع <b style="color:var(--ink)">Receiver</b> فقط، ويشعره أنه أمام رسالة جاهزة مُرسلة للجميع.</div>
+        </div>
+        <div class="nx-cmp-panel next">
+          <div class="nx-cmp-head">السلوك المطلوب</div>
+          <div class="nx-cmp-body">طرح سؤالين استشاريين (وليس سؤالي مبيعات)، ثم انتظار مقصود قبل الرد النهائي. هذا ينقل العميل من <b>Receiver</b> إلى <b>Participant</b> — وهذا يقلل المقاومة قبل أي عرض.</div>
+        </div>
+      </div>
+
+      <div class="nx-grid-2" style="align-items:start; margin-bottom:26px;">
+        <div class="nx-card">
+          <div class="nx-card-title">السكربت الثابت (Reference)</div>
+          <div class="nx-ladder" style="margin-top:16px;" id="stage1Ladder"></div>
+        </div>
+        <div class="nx-card">
+          <div class="nx-card-title">لماذا الانتظار المقصود؟</div>
+          <p style="font-size:13px; color:var(--ink-soft); line-height:1.8; margin-top:10px;">الدماغ يربط <b style="color:var(--ink)">الوقت</b> بـ<b style="color:var(--ink)">المجهود</b>. إذا وصل الرد خلال ثوانٍ، يستنتج العميل أن ما يراه قالب جاهز (Template). إذا وصل بعد دقيقتين على الأقل، يستنتج أن هناك عملًا فعليًا خُصص له — حتى لو كان المحتوى جاهزًا مسبقًا.</p>
+          <div class="nx-divider" style="margin:20px 0;"></div>
+          <div class="nx-card-title" style="font-size:14px;">قاعدة لا تُكسر</div>
+          <p style="font-size:12.5px; color:var(--ink-faint); line-height:1.7; margin-top:6px;">لا تُرسل أي رابط أو تقرير أو عرض قبل أن يُجيب العميل على السؤالين. من كسر هذه القاعدة، خسر نصف تأثير الهالة قبل أن تبدأ المرحلة الثانية.</p>
+        </div>
+      </div>
+
+      <div class="nx-card-title" style="margin-bottom:14px;">العملاء داخل المرحلة الأولى</div>
+      <div id="stage1List"></div>
+    </section>
+
+    <!-- ================= VIEW: STAGE 2 ================= -->
+    <section class="nx-view" id="view-stage2">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 02 · تجربة الاستشارة</div>
+        <h2>المرحلة الثانية — التقرير هو البطل، وليس أي شيء آخر</h2>
+        <p>من لحظة تسليم أول ملاحظة وحتى انتهاء التقرير التنفيذي. الهدف أن يشعر العميل أنه داخل مراجعة تنفيذية حقيقية (Executive Review)، وليس أمام محتوى تسويقي. إن خرج العميل يتذكر "الفيديو"، فقد فقدنا نصف التأثير. إن خرج يتذكر "التقرير"، فقد نجحنا.</p>
+      </div>
+
+      <div class="nx-grid-2" style="align-items:start; margin-bottom:26px;">
+        <div class="nx-card">
+          <div class="nx-card-title">ترتيب التفكير الثابت لكل تسليم</div>
+          <div class="nx-card-sub" style="margin-bottom:14px;">لا يتغير هذا الترتيب أبدًا — بأي عميل وفي أي وقت</div>
+          <div class="nx-flow" id="flowThinking"></div>
+          <div class="nx-divider"></div>
+          <ul style="display:flex; flex-direction:column; gap:10px;">
+            <li style="font-size:12.5px; color:var(--ink-soft); line-height:1.7;">✓ استخدم <b style="color:var(--ink)">"Paused"</b> — وليس <b style="color:var(--ink-faint); text-decoration:line-through;">"Problem"</b></li>
+            <li style="font-size:12.5px; color:var(--ink-soft); line-height:1.7;">✓ استخدم <b style="color:var(--ink)">"Hypothesis"</b> — وليس <b style="color:var(--ink-faint); text-decoration:line-through;">"Recommendation"</b></li>
+            <li style="font-size:12.5px; color:var(--ink-soft); line-height:1.7;">✓ الخاتمة دائمًا: "إذا كانت طريقة التفكير هذه مفيدة، يسعدني أن أوضح لك بقية المراجعة" — وليس "هل أنت مهتم بالخدمة؟"</li>
+          </ul>
+        </div>
+        <div class="nx-card">
+          <div class="nx-card-title">نظام ترقيم التقارير</div>
+          <div class="nx-card-sub" style="margin-bottom:14px;">كل تقرير — حتى لو شاهد العميل صفحة واحدة فقط — يحمل رقمًا تسلسليًا وترقيم صفحات ثابت. هذا يعطي انطباعًا أن التقرير جزء من نظام متكرر ومنهجي، وليس محتوى صُنع على عجل لعميل واحد.</div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <div class="chip chip-accent" style="font-size:12px; padding:9px 14px;">Executive Checkout Intelligence Report</div>
+          </div>
+          <div style="margin-top:14px; padding:16px; background:var(--surface); border-radius:14px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:10.5px; color:var(--ink-faint); font-weight:600; text-transform:uppercase; letter-spacing:.06em;">آخر رقم مراجعة صادر</div>
+              <div style="font-family:var(--serif); font-size:22px; font-weight:600; margin-top:4px;" id="lastReviewNum">Review #000</div>
+            </div>
+            <div style="text-align:left;">
+              <div style="font-size:10.5px; color:var(--ink-faint); font-weight:600; text-transform:uppercase; letter-spacing:.06em;">إجمالي التقارير الصادرة</div>
+              <div style="font-family:var(--serif); font-size:22px; font-weight:600; margin-top:4px;" id="totalReviews" class="num">0</div>
+            </div>
+          </div>
+          <p class="nx-hint">يتم توليد رقم المراجعة تلقائيًا أول مرة يُفعَّل فيها "التقرير التنفيذي جاهز" لأي عميل داخل هذه اللوحة.</p>
+        </div>
+      </div>
+
+      <div class="nx-card-title" style="margin-bottom:14px;">العملاء داخل المرحلة الثانية</div>
+      <div id="stage2List"></div>
+    </section>
+
+    <!-- ================= VIEW: STAGE 3 ================= -->
+    <section class="nx-view" id="view-stage3">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 03 · نظام التشغيل الاستشاري</div>
+        <h2>المرحلة الثالثة — Nexora Consulting Operating System</h2>
+        <p>هذه ليست مرحلة تصميم تقرير — هذه مرحلة بناء الشركة نفسها. الهدف: أن يشعر العميل منذ أول رسالة وحتى توقيع العقد أنه دخل إلى نظام استشاري متكامل، لا إلى مستقل أو وكالة. كل شيء يعمل كنظام واحد، وتنتهي هذه المرحلة بحجز أول مكالمة استشارية حقيقية.</p>
+      </div>
+
+      <div class="nx-grid-2" style="align-items:start; margin-bottom:8px;">
+        <div class="nx-card-title" style="font-size:18px;">١٢ ركيزة تشغيلية لنيكسورا</div>
+        <div style="text-align:left;">
+          <div class="nx-gauge-wrap" style="justify-content:flex-end;">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="27" fill="none" stroke="var(--surface-2)" stroke-width="7"/>
+              <circle id="infraGaugeRing" cx="32" cy="32" r="27" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" transform="rotate(-90 32 32)"/>
+              <text x="32" y="37" text-anchor="middle" class="nx-gauge-num" id="infraGaugeNum">0%</text>
+            </svg>
+            <div style="font-size:11.5px; color:var(--ink-soft); max-width:130px; line-height:1.5;">نسبة اكتمال بنية النظام التشغيلي داخليًا</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-faint); margin-bottom:16px;">هذه ركائز بناء الشركة نفسها (وليست مرتبطة بعميل معين) — حدّث حالتها كلما تقدم البناء الداخلي في نيكسورا.</p>
+      <div id="infraList" style="margin-bottom:30px;"></div>
+
+      <div class="nx-card-title" style="margin-bottom:6px;">إطار مكالمة الاستشارة الأولى</div>
+      <p style="font-size:12.5px; color:var(--ink-faint); margin-bottom:14px;">المكالمة ليست مبيعات — هي استمرار مباشر للتقرير، بنفس لغة الاستشارة تمامًا.</p>
+      <div class="nx-card" style="margin-bottom:30px;">
+        <div class="nx-flow" id="flowCall"></div>
+      </div>
+
+      <div class="nx-card-title" style="margin-bottom:14px;">عملاء بانتظار حجز أو إتمام المكالمة الأولى</div>
+      <div id="stage3List"></div>
+    </section>
+
+    <!-- ================= VIEW: STAGE 4 ================= -->
+    <section class="nx-view" id="view-stage4">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 04 · أخذ ثقة العميل وتطبيقها</div>
+        <h2>المرحلة الرابعة — من الثقة إلى التعاقد</h2>
+        <p>هذه المرحلة تحوّل الفضول الذي بنته الهالة إلى ثقة فعلية قابلة للقياس، ثم إلى تعاقد. تتكون من أربع محطات متتابعة لكل عميل — لا يمكن تخطي محطة إلى التالية.</p>
+      </div>
+
+      <div class="nx-ladder" style="max-width:100%; margin-bottom:30px;">
+        <div class="nx-lrow"><div class="nx-lline"></div>
+          <div class="nx-lic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+          <div><div class="nx-ltitle">4.1 — جولة الاستشارة الكاملة وتعزيز تأثير الهالة</div>
+          <div class="nx-ldesc">بعد المكالمة الأولى، يحصل العميل على عرض شامل للمنهجية الكاملة — وليس ملاحظة واحدة فقط كما في تقرير المرحلة 2. تُكرَّر هنا كل عناصر الهالة (نفس الغلاف، نفس ترتيب التفكير، نفس اللغة الاستشارية) لتعميق انطباع "هذا نظام حقيقي" قبل طلب أي التزام من العميل.</div></div>
+        </div>
+        <div class="nx-lrow"><div class="nx-lline"></div>
+          <div class="nx-lic"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+          <div><div class="nx-ltitle">4.2 — تفعيل النظام الكامل لمدة 7 أيام (تجربة)</div>
+          <div class="nx-ldesc">يُفعَّل النظام بالكامل لدى العميل لمدة أسبوع كامل. تبدأ لوحة القيادة بحساب موعد مكالمة المنتصف تلقائيًا (اليوم 3 أو 4) وموعد نهاية التجربة (اليوم 7) من هذه اللحظة.</div></div>
+        </div>
+        <div class="nx-lrow"><div class="nx-lline"></div>
+          <div class="nx-lic"><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 3a2 2 0 0 1-.4 2.1L8 10.3a16 16 0 0 0 6 6l1.5-1.5a2 2 0 0 1 2-.4c1 .3 2 .5 3 .7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><div class="nx-ltitle">4.3 — مكالمة منتصف التجربة (اليوم 3–4)</div>
+          <div class="nx-ldesc">مكالمة مخصصة فقط لمعرفة التحسينات وقياس قوة تأثير التردد: هل زاد ارتباط العميل بالنظام أم قلّ؟ تُقاس هنا 4 أبعاد: <b style="color:var(--ink)">المتابعة</b>، <b style="color:var(--ink)">الثقة</b>، <b style="color:var(--ink)">النظام</b>، <b style="color:var(--ink)">الاستشارة</b>.</div></div>
+        </div>
+        <div class="nx-lrow">
+          <div class="nx-lic"><svg class="icon" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div><div class="nx-ltitle">4.4 — بعد نجاح التجربة: العقد والإتمام</div>
+          <div class="nx-ldesc">إرسال العرض والعقد، جدولة مكالمة التعاقد، التوقيع، وإتمام العمل بشكل كامل — نهاية رحلة أخذ الثقة وبداية الشراكة طويلة الأمد.</div></div>
+        </div>
+      </div>
+
+      <div class="nx-card-title" style="margin-bottom:14px;">عملاء المرحلة الرابعة حسب المحطة</div>
+      <div id="stage4List"></div>
+    </section>
+
+    <!-- ================= VIEW: STAGE 5 (7-DAY FREE TRIAL — POST-CONVERSION) ================= -->
+    <section class="nx-view" id="view-stage5">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 04.5 · بعد التحويل مباشرة</div>
+        <h2>المرحلة الخامسة — التجربة المجانية الكاملة (7 أيام)</h2>
+        <p>تبدأ هذه المرحلة تلقائيًا في اللحظة التي يوقّع فيها العميل ويتحوّل من "عميل محتمل" إلى <b style="color:var(--ink);">عميل حقيقي</b> — الهدف الزمني الإجمالي من أول تواصل وحتى هذه اللحظة هو <b style="color:var(--ink);">6 إلى 9 أيام</b>. من هنا فصاعدًا، لكل عميل عدّاد أيام تلقائي (1 → 7)، ومتابعة يومية للتردد والمشاكل والنتائج، ومؤشر بياني حي للتغيّر، وكل تفاصيل الدفع والإيراد ونسبة العمل من الأرباح.</p>
+      </div>
+
+      <div class="nx-grid-4" id="s5KpiRow" style="margin-bottom:24px;"></div>
+
+      <div class="nx-card" style="margin-bottom:24px;">
+        <div class="nx-card-title">مؤشر التقدّم — كل المتاجر داخل التجربة الآن</div>
+        <div class="nx-card-sub" style="margin-bottom:6px;">اليوم الحالي لكل متجر من أصل 7 — يتحدّث تلقائيًا كل يوم دون أي تدخل يدوي</div>
+        <div style="height:220px; margin-top:14px;"><canvas id="s5OverviewChart"></canvas></div>
+      </div>
+
+      <div class="nx-group-head"><span class="gt">داخل التجربة الآن (لم تكتمل 7 أيام بعد)</span></div>
+      <div id="s5ActiveList"></div>
+
+      <div class="nx-group-head"><span class="gt">أكملوا الأسبوع كاملًا (من اليوم 4 إلى اليوم 7 بنجاح)</span></div>
+      <div id="s5CompletedList"></div>
+    </section>
+
+    <!-- ================= VIEW: CLIENTS DATABASE ================= -->
+    <section class="nx-view" id="view-clients">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 05 · قاعدة البيانات</div>
+        <h2>قاعدة العملاء الكاملة</h2>
+        <p>كل عميل دخل النظام — بأي مرحلة كان — في مكان واحد. اضغط على أي صف لفتح ملف العميل الكامل بكل مراحله الأربع.</p>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+        <input type="text" id="clientSearch" placeholder="ابحث بالاسم أو المتجر..." style="flex:1; min-width:220px; padding:11px 16px; border:1px solid var(--line); border-radius:100px; background:var(--bg); font-size:13px;">
+        <select id="filterStage" style="padding:11px 16px; border:1px solid var(--line); border-radius:100px; background:var(--bg); font-size:13px; font-weight:600;">
+          <option value="all">كل المراحل</option>
+          <option value="1">المرحلة 1</option>
+          <option value="2">المرحلة 2</option>
+          <option value="3">المرحلة 3</option>
+          <option value="4">المرحلة 4</option>
+          <option value="won">تم التعاقد</option>
+          <option value="lost">متوقف</option>
+        </select>
+      </div>
+
+      <div class="nx-table-wrap">
+        <table class="nx-table">
+          <thead><tr>
+            <th>العميل</th><th>المسؤول</th><th>المرحلة الحالية</th><th>المسار</th><th>آخر نشاط</th><th>الحالة</th>
+          </tr></thead>
+          <tbody id="clientsTableBody"></tbody>
+        </table>
+      </div>
+      <div id="clientsEmpty"></div>
+    </section>
+
+    <!-- ================= VIEW: GLOSSARY ================= -->
+    <section class="nx-view" id="view-glossary">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 06 · قاموس نيكسورا السلوكي</div>
+        <h2>قاموس اللغة الاستشارية</h2>
+        <p>اللغة هي جزء من تأثير الهالة بقدر التصميم البصري تمامًا. هذا القاموس ثابت ولا يتغير مهما كان العميل أو المنصة — واتساب، تقرير، مكالمة، لينكدإن، كلها بنفس المعجم.</p>
+      </div>
+
+      <div class="nx-grid-2" style="align-items:start; margin-bottom:26px;">
+        <div class="nx-card">
+          <div class="nx-card-title" style="color:#157A54;">✓ استخدم دائمًا</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;" id="alwaysWords"></div>
+        </div>
+        <div class="nx-card">
+          <div class="nx-card-title" style="color:#B23A36;">✗ ممنوع نهائيًا</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;" id="neverWords"></div>
+        </div>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-card-title">جدول الاستبدال</div>
+        <div class="nx-card-sub" style="margin-bottom:10px;">بدلاً من الكلمة على اليمين، استخدم الكلمة على اليسار — في كل تقرير ومكالمة ورسالة</div>
+        <div id="glossaryTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: IDENTITY / IP ================= -->
+    <section class="nx-view" id="view-identity">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 07 · الهوية والملكية الفكرية</div>
+        <h2>الهوية البصرية الثابتة وأصول نيكسورا الفكرية</h2>
+        <p>يجب أن يتعرّف العميل على أسلوب نيكسورا خلال ثوانٍ من أي محتوى يراه — تقرير، رسالة، لينكدإن. الهدف النهائي ليس أن يقول العميل "أنا محتاج أشتري"، بل أن يفكر: "هذا الشخص لا يبيع تحسين تحويل، هو يملك طريقة تفكير مختلفة".</p>
+      </div>
+
+      <div class="nx-card" style="margin-bottom:22px;">
+        <div class="nx-card-title">قواعد الهوية البصرية الثابتة (لا تتغير أبدًا)</div>
+        <div class="nx-grid-2" style="margin-top:16px;">
+          <ul style="display:flex; flex-direction:column; gap:10px;">
+            <li class="nx-check" style="border:none; padding:8px 0;"><span style="color:var(--accent);">●</span><span class="nx-check-desc">نفس الغلاف الافتتاحي لكل تقرير</span></li>
+            <li class="nx-check" style="border:none; padding:8px 0;"><span style="color:var(--accent);">●</span><span class="nx-check-desc">نفس نوع الخط في كل الأصول</span></li>
+            <li class="nx-check" style="border:none; padding:8px 0;"><span style="color:var(--accent);">●</span><span class="nx-check-desc">نفس نظام الألوان والتدرج البصري</span></li>
+            <li class="nx-check" style="border:none; padding:8px 0;"><span style="color:var(--accent);">●</span><span class="nx-check-desc">نفس أسلوب الانتقالات والحركة</span></li>
+          </ul>
+          <ul style="display:flex; flex-direction:column; gap:10px;">
+            <li class="nx-check" style="border:none; padding:8px 0;"><span style="color:var(--accent);">●</span><span class="nx-check-desc">نفس تصميم التقرير التنفيذي وترقيمه</span></li>
+            <li class="nx-check" style="border:none; padding:8px 0;"><span style="color:var(--accent);">●</span><span class="nx-check-desc">نفس ترتيب التفكير في كل تسليم</span></li>
+            <li class="nx-check" style="border:none; padding:8px 0;"><span style="color:var(--accent);">●</span><span class="nx-check-desc">نفس طريقة إنهاء كل تفاعل مع العميل</span></li>
+            <li class="nx-check" style="border:none; padding:8px 0;"><span style="color:var(--accent);">●</span><span class="nx-check-desc">تعزيز مستمر للسلطة المرجعية في كل نقطة تواصل، لا مرة واحدة فقط</span></li>
+          </ul>
+        </div>
+        <p class="nx-hint" style="margin-top:14px;">هذا التكرار لا يجعل المحتوى مملًا — هو ما يجعل الناس يتعرفون على أسلوب نيكسورا فورًا، وهذا أحد العناصر التي تبني السمعة المهنية مع الوقت.</p>
+      </div>
+
+      <div class="nx-card">
+        <div class="nx-card-title">أصول نيكسورا الفكرية (Intellectual Property)</div>
+        <div class="nx-card-sub" style="margin-bottom:16px;">مصطلحات مملوكة لنيكسورا — استخدمها في كل مكان يراه العميل حتى تصبح جزءًا من هوية العلامة</div>
+        <div id="ipChips"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: SOPs & DECISION RULES ================= -->
+    <section class="nx-view" id="view-sops">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 08 · العمليات الثابتة</div>
+        <h2>SOPs وقواعد القرار</h2>
+        <p>كل عملية تتكرر مع أكثر من عميل تتحول إلى SOP ثابت — حتى لا يعتمد النظام على مزاج أو ذاكرة أي شخص في الفريق.</p>
+      </div>
+
+      <div class="nx-card-title" style="margin-bottom:16px;">إجراءات العمل القياسية (SOPs)</div>
+      <div id="sopList" style="margin-bottom:34px;"></div>
+
+      <div class="nx-card-title" style="margin-bottom:6px;">قواعد القرار التلقائية</div>
+      <p style="font-size:12.5px; color:var(--ink-faint); margin-bottom:16px;">قواعد "إذا ← فـ" تحكم القرارات المتكررة، حتى لا تُتَّخذ من الصفر في كل مرة</p>
+      <div id="ruleList"></div>
+    </section>
+
+    <!-- ================= VIEW: METRICS ================= -->
+    <section class="nx-view" id="view-metrics">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 09 · التحليلات</div>
+        <h2>المقاييس والتحليلات</h2>
+        <p>"ما لا يُقاس لا يمكن تحسينه." هذه هي المقاييس الوحيدة التي تهمنا: هل تأثير الهالة يعمل فعليًا، وأين يتسرّب العملاء.</p>
+      </div>
+
+      <div class="nx-grid-2" style="margin-bottom:22px; align-items:start;">
+        <div class="nx-card">
+          <div class="nx-card-title">معدل التحويل بين المراحل</div>
+          <div class="nx-card-sub" style="margin-bottom:6px;">نسبة من وصل لكل مرحلة وانتقل فعليًا للمرحلة التالية — وليس عددًا خامًا</div>
+          <div style="height:230px; margin-top:14px;"><canvas id="conversionChart"></canvas></div>
+        </div>
+        <div class="nx-card">
+          <div class="nx-card-title">اتجاه تأثير التردد (مكالمات المنتصف)</div>
+          <div style="height:230px; margin-top:14px;"><canvas id="trendChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="nx-grid-2" style="align-items:start;">
+        <div class="nx-card">
+          <div class="nx-card-title">أداء الفريق</div>
+          <div style="height:230px; margin-top:14px;"><canvas id="teamChart"></canvas></div>
+        </div>
+        <div class="nx-card">
+          <div class="nx-card-title">متوسط عدد الأيام داخل كل مرحلة</div>
+          <div id="avgDaysList" style="margin-top:16px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: WEEKLY REVIEW ================= -->
+    <section class="nx-view" id="view-review">
+      <div class="nx-section-head">
+        <div class="nx-eyebrow">Chapter 10 · المراجعة الدورية</div>
+        <h2>المراجعة الأسبوعية</h2>
+        <p>كل أسبوع مراجعة إلزامية بين علاء وعبدالرحمن. لا تُغيَّر الأهداف من هذه المراجعة — تُغيَّر طريقة التنفيذ فقط.</p>
+      </div>
+
+      <div class="nx-grid-3" style="margin-bottom:24px;" id="reviewAutoStats"></div>
+
+      <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
+        <button class="nx-btn nx-btn-primary" id="newReviewBtn">
+          <svg class="icon" viewBox="0 0 24 24" style="stroke:#fff;"><path d="M12 5v14M5 12h14"/></svg>
+          مراجعة أسبوعية جديدة
+        </button>
+      </div>
+
+      <div id="reviewHistory"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================================================
+     MODAL: ADD / EDIT CLIENT
+     ============================================================ -->
+<div class="nx-overlay" id="clientModalOverlay">
+  <div class="nx-modal" style="max-width:760px;">
+    <div class="nx-modal-head">
+      <h3 id="clientModalTitle">عميل جديد</h3>
+      <button class="nx-modal-close" id="clientModalClose" aria-label="إغلاق"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="nx-dtabs" id="clientTabs">
+      <button type="button" class="nx-dtab active" data-tab="info">البيانات الأساسية</button>
+      <button type="button" class="nx-dtab" data-tab="s1">المرحلة 1</button>
+      <button type="button" class="nx-dtab" data-tab="s2">المرحلة 2</button>
+      <button type="button" class="nx-dtab" data-tab="s3">المرحلة 3</button>
+      <button type="button" class="nx-dtab" data-tab="s4">المرحلة 4</button>
+      <button type="button" class="nx-dtab" data-tab="s5">المرحلة 5 · التجربة</button>
+      <button type="button" class="nx-dtab" data-tab="notes">النشاط والملاحظات</button>
+    </div>
+    <div class="nx-modal-body" id="clientModalBody"></div>
+    <div class="nx-modal-foot">
+      <button class="nx-btn nx-btn-danger" id="archiveClientBtn" style="margin-left:auto; display:none;">أرشفة العميل</button>
+      <button class="nx-btn nx-btn-outline" id="clientCancelBtn">إلغاء</button>
+      <button class="nx-btn nx-btn-primary" id="clientSaveBtn">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL: WEEKLY REVIEW
+     ============================================================ -->
+<div class="nx-overlay" id="reviewModalOverlay">
+  <div class="nx-modal">
+    <div class="nx-modal-head">
+      <h3>مراجعة أسبوعية جديدة</h3>
+      <button class="nx-modal-close" id="reviewModalClose" aria-label="إغلاق"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="nx-modal-body" id="reviewModalBody"></div>
+    <div class="nx-modal-foot">
+      <button class="nx-btn nx-btn-outline" id="reviewCancelBtn">إلغاء</button>
+      <button class="nx-btn nx-btn-primary" id="reviewSaveBtn">حفظ المراجعة</button>
+    </div>
+  </div>
+</div>
+
+<div class="nx-toast" id="toast"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg"></span></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   STORAGE ADAPTER — يعمل داخل Claude (window.storage) وأيضًا
+   بعد الرفع على Railway (عبر واجهة /api/storage التي يوفّرها
+   server.js المرفق) — مع localStorage كخط دفاع أخير في المتصفح
+   إذا تعذّر الوصول لأي من الاثنين. لا حاجة لتغيير أي كود آخر في
+   الملف: كل الكود يستخدم window.storage.get/set كما هو.
+   ============================================================ */
+(function setupStorageAdapter(){
+  if(window.storage && typeof window.storage.get==='function' && typeof window.storage.set==='function'){
+    return; /* نعمل داخل بيئة Claude Artifacts — نستخدم window.storage الأصلي كما هو */
+  }
+  function lsKey(key){ return 'nexora_halo::'+key; }
+  async function backendAvailable(){
+    if(window._nxBackendChecked!==undefined) return window._nxBackendChecked;
+    try{
+      const r = await fetch('/api/storage/__ping', {method:'GET'});
+      window._nxBackendChecked = r.ok || r.status===404; /* أي رد من نفس الأصل يعني السيرفر موجود */
+    }catch(e){ window._nxBackendChecked = false; }
+    return window._nxBackendChecked;
+  }
+  window.storage = {
+    async get(key){
+      if(await backendAvailable()){
+        try{
+          const r = await fetch('/api/storage/'+encodeURIComponent(key));
+          if(r.status===404) throw new Error('not_found');
+          if(!r.ok) throw new Error('backend_error');
+          const data = await r.json();
+          return {key:key, value:data.value, shared:true};
+        }catch(e){ /* نكمل على localStorage تحت */ }
+      }
+      const raw = localStorage.getItem(lsKey(key));
+      if(raw===null) throw new Error('not_found');
+      return {key:key, value:raw, shared:false};
+    },
+    async set(key, value){
+      if(await backendAvailable()){
+        try{
+          const r = await fetch('/api/storage/'+encodeURIComponent(key), {
+            method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({value:value})
+          });
+          if(r.ok){ localStorage.setItem(lsKey(key), value); return {key:key, value:value, shared:true}; }
+        }catch(e){}
+      }
+      try{ localStorage.setItem(lsKey(key), value); return {key:key, value:value, shared:false}; }
+      catch(e){ return null; }
+    },
+    async delete(key){
+      if(await backendAvailable()){
+        try{ await fetch('/api/storage/'+encodeURIComponent(key), {method:'DELETE'}); }catch(e){}
+      }
+      try{ localStorage.removeItem(lsKey(key)); return {key:key, deleted:true, shared:false}; }
+      catch(e){ return null; }
+    },
+    async list(prefix){
+      const keys = [];
+      for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        if(k && k.indexOf('nexora_halo::')===0){
+          const clean = k.slice('nexora_halo::'.length);
+          if(!prefix || clean.indexOf(prefix)===0) keys.push(clean);
+        }
+      }
+      return {keys:keys, prefix:prefix, shared:false};
+    }
+  };
+})();
+
+/* ============================================================
+   CONSTANTS & REFERENCE CONTENT
+   ============================================================ */
+const OWNER_LABEL = { alaa:'علاء', abdo:'عبدالرحمن' };
+const STAGE_LABEL = { 1:'المرحلة 1 · الانطباع الأول', 2:'المرحلة 2 · تجربة الاستشارة', 3:'المرحلة 3 · نظام التشغيل', 4:'المرحلة 4 · أخذ الثقة' };
+const SUB4_LABEL  = { 1:'4.1 · جولة الاستشارة', 2:'4.2 · التجربة 7 أيام', 3:'4.3 · مكالمة المنتصف', 4:'4.4 · العقد والإتمام' };
+
+/* الوقت المقدَّر (SLA) لكل مرحلة بالأيام — لا يجب أن يتخطاه أي عميل.
+   المجموع (1+2+2+3=8) يقع داخل هدف التحويل الكلي 6-9 أيام من أول تواصل
+   وحتى توقيع العقد (تحوّل العميل من "مضاف" إلى "عميل حقيقي"). */
+const STAGE_TIME_BUDGET = { 1:1, 2:2, 3:2, 4:3 };
+const CONVERSION_TARGET_MIN = 6;
+const CONVERSION_TARGET_MAX = 9;
+const DAILY_SEND_TARGET = 20;
+const TEAM = ['alaa','abdo'];
+
+const ICONS = {
+  check:'<svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>',
+  clock:'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  warn:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" class="icon"><path d="M14 5l7 7-7 7M21 12H3"/></svg>',
+  empty:'<svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M15.5 20c.3-2.8 2-5 4.5-5.3"/></svg>'
+};
+
+const PSYCH_FLOW = ['غير معروف','تعرّف','فضول','احترام','سلطة مرجعية','ثقة','فضول فكري','حوار','تقرير','مكالمة','تجربة','نتيجة','شراكة طويلة الأمد'];
+const DECISION_FLOW = ['واتساب','عرض تعريفي','تقرير تنفيذي','سؤال استشاري','مكالمة','تجربة','قياس','توسّع'];
+const FULL_FLOW = ['لينكدإن','محتوى مرجعي','واتساب','رسالة تنفيذية','عرض مراجعة','تقرير تنفيذي','مكالمة','تجربة','قياس','توسّع','مراجعات شهرية','استشارة طويلة الأمد'];
+const THINKING_FLOW = [['Observation','ملاحظة'],['Behavior','سلوك'],['Evidence','دليل'],['Hypothesis','فرضية'],['Validation','تحقق'],['Metrics','مقاييس']];
+const CALL_FLOW = [['Observation','ملاحظة'],['Behavior','سلوك'],['Evidence','دليل'],['Hypothesis','فرضية'],['Validation','تحقق'],['Recommendation','توصية']];
+
+const ALWAYS_WORDS = ['Observation','Behavior','Evidence','Hypothesis','Prioritization','Experiment','Validation','Decision Point','Customer Confidence','Decision Momentum','Executive Review'];
+const NEVER_WORDS = ['Problem','Mistake','Fix','Hack','Quick Win','Secret','Growth Trick','Conversion Hack'];
+const GLOSSARY_PAIRS = [
+  ['Behavior Shift','Problem'],
+  ['Decision Friction','Confusion'],
+  ['Decision Confidence','Trust (كمصطلح عام تسويقي)'],
+  ['Behavior Drift','Users Drop'],
+  ['Validated Opportunity','Improvement'],
+  ['Observation / Behavior Shift','Mistake'],
+  ['Validation / Experiment','Fix'],
+  ['Framework / Methodology','Hack'],
+  ['Prioritized Opportunity','Quick Win'],
+  ['Proprietary Method','Secret'],
+  ['Decision Architecture','Growth Trick'],
+  ['Experiment','Conversion Hack']
+];
+const IP_TERMS = ['Nexora Checkout Intelligence™','Nexora Decision Architecture™','Nexora Confidence Index™','Nexora Behavior Mapping™','Nexora Friction Matrix™','Nexora Opportunity Pipeline™','Nexora Validation Loop™','Nexora Decision Momentum™'];
+
+const SOPS = [
+  {t:'كيفية بدء التواصل بعد رد "نعم" الأول', goal:'نقل العميل من متلقٍّ إلى مشارك قبل أي عرض', steps:[
+    'لا تُرسل أي تقرير أو رابط أو فيديو فور الرد بـ"نعم"',
+    'اطرح سؤالًا استشاريًا واحدًا عن أولوياته الداخلية (وليس عن الأرقام)',
+    'اطرح سؤالًا ثانيًا عن آخر تحسين أجراه على صفحة الدفع',
+    'انتظر دقيقة إلى دقيقتين على الأقل بعد آخر رد قبل إرسال رسالة التسليم',
+    'أرسل: "ممتاز، هذا يعطيني سياقًا كافيًا. سأسجل الملاحظة بناءً عليه"'
+  ], mistake:'إرسال الرابط أو التقرير خلال ثوانٍ من رد "نعم"', output:'عميل جاهز نفسيًا لاستقبال أول ملاحظة دون مقاومة'},
+  {t:'كيفية بناء التقرير التنفيذي', goal:'أن يبدو كل تقرير جزءًا من نظام منهجي متكرر، لا عملًا مُعدًّا لعميل واحد', steps:[
+    'اتبع الترتيب الثابت دائمًا: Observation → Behavior → Evidence → Hypothesis → Validation → Metrics',
+    'وثّق كل ملاحظة كـ"فرضية" وليس "توصية نهائية"',
+    'أصدر للتقرير رقم مراجعة تسلسلي تلقائي (Review #00X) وترقيم صفحات ثابت',
+    'لا تقدّم الحل مباشرة — اذكر أنك تريد التحقق من الأثر أولًا قبل أي تغيير'
+  ], mistake:'تقديم "حل جاهز" بدل فرضية قابلة للتحقق', output:'تقرير برقم مرجعي رسمي جاهز للتسليم في المرحلة 2'},
+  {t:'كيفية إدارة مكالمة الاستشارة الأولى', goal:'أن تكون المكالمة استمرارًا للتقرير، لا عرض مبيعات', steps:[
+    'ابدأ دائمًا بـObservation ثم Behavior ثم Evidence',
+    'اعرض الفرضية (Hypothesis) ثم خطة التحقق (Validation)',
+    'اختم بالتوصية (Recommendation) فقط بعد موافقة ضمنية من العميل على المنطق',
+    'سجّل نتيجة المكالمة والخطوة التالية داخل ملف العميل فور انتهائها'
+  ], mistake:'القفز مباشرة إلى "السعر" أو "الخدمة" قبل شرح المنهجية', output:'قرار العميل بالانتقال إلى تجربة 7 أيام (المرحلة 4)'},
+  {t:'كيفية إدارة مكالمة منتصف التجربة (اليوم 3–4)', goal:'قياس التحسينات الفعلية وقوة تأثير التردد بدقة، لا الدردشة العامة', steps:[
+    'اسأل تحديدًا عن التفاعل اليومي مع النظام منذ التفعيل',
+    'قيّم الأبعاد الأربعة رقميًا: المتابعة، الثقة، النظام، الاستشارة (من 1 إلى 5)',
+    'حدد بوضوح: هل تأثير التردد زاد أم ثبت أم قلّ منذ بداية التجربة؟',
+    'إذا قلّ التأثير، أعد تفعيل عناصر الهالة فورًا قبل الاستمرار في التجربة'
+  ], mistake:'تخطي هذه المكالمة أو تأجيلها بعد اليوم الرابع', output:'قرار موثّق بالاستمرار نحو التعاقد أو إعادة تنشيط تأثير الهالة'},
+  {t:'كيفية إغلاق الصفقة بعد نجاح التجربة', goal:'تحويل الثقة المكتسبة إلى تعاقد فعلي دون كسر لغة الاستشارة', steps:[
+    'أرسل العرض والعقد بنفس اللغة الاستشارية المستخدمة طوال الرحلة',
+    'اربط بنود العقد بالفرضيات التي تم التحقق منها فعليًا خلال التجربة',
+    'وثّق تاريخ التوقيع وقيمة الصفقة داخل ملف العميل',
+    'انقل حالة العميل إلى "تم التعاقد" وابدأ جدولة المراجعات الشهرية طويلة الأمد'
+  ], mistake:'تقديم خصم أو عرض مستعجل بدل الإحالة إلى نتائج التجربة الموثقة', output:'عقد موقّع وعميل داخل قائمة المشاركة طويلة الأمد'}
+];
+
+const RULES = [
+  {i:'الرسالة',b:'إذا لم يرد العميل خلال 48 ساعة من إرسال التقرير في المرحلة 2 ← أرسل رسالة متابعة قصيرة بنفس لغة الاستشارة، ولا تكرر إرسال التقرير نفسه.'},
+  {i:'التجربة',b:'إذا انتهت مدة السبعة أيام في المحطة 4.2 ولم تتم مكالمة المنتصف بعد ← اجعلها أولوية عاجلة اليوم، لأن نافذة قياس تأثير التردد بدأت تُغلق.'},
+  {i:'التردد',b:'إذا كانت نتيجة مكالمة المنتصف أن تأثير التردد "قلّ" ← أعد تفعيل عناصر تأثير الهالة (التكرار البصري والسلطة المرجعية) قبل أي محاولة إغلاق للصفقة.'},
+  {i:'الركود',b:'إذا لم يتقدّم عميل واحد إلى مرحلة تالية خلال أسبوعين كاملين ← لا تُغيَّر هدف تلك المرحلة، بل تُغيَّر طريقة التنفيذ داخلها.'},
+  {i:'السعة',b:'لا تُدر أكثر من 3 عملاء في محطة "التجربة الكاملة 7 أيام" في نفس الوقت لكل شخص من الفريق، حفاظًا على جودة المتابعة اليومية.'}
+];
+
+function defaultInfra(){
+  return [
+    {id:'i1', t:'نظام سيكولوجية العميل', d:'رحلة العميل النفسية موثقة بالكامل، ولكل نقطة فيها محتوى مخصص', s:'not_started'},
+    {id:'i2', t:'نظام السلطة المرجعية', d:'المصطلحات والمنهجية وأسلوب الكلام والرسومات موحّدة في كل الأصول', s:'not_started'},
+    {id:'i3', t:'معمارية القرار', d:'كل خطوة تالية تُصمَّم للعميل، لا تُترك له ليقررها بنفسه', s:'not_started'},
+    {id:'i4', t:'إطار الاستشارة', d:'المكالمة تتبع نفس لغة وترتيب التقرير دون استثناء', s:'not_started'},
+    {id:'i5', t:'قاموس اللغة السلوكية', d:'قاموس نيكسورا للمصطلحات مطبّق في كل رسالة ومكالمة', s:'not_started'},
+    {id:'i6', t:'الأصول الاستشارية الموحدة', d:'الموقع، التقارير، الفيديوهات، لينكدإن، الإيميل، واتساب، العروض، دراسات الحالة — بنفس اللغة', s:'not_started'},
+    {id:'i7', t:'نظام الهوية البصرية الثابت', d:'Grid وTypography وMotion وCards وIcons وGraphs وسرعة الحركة موحّدة', s:'not_started'},
+    {id:'i8', t:'تجربة تنفيذية متكاملة', d:'من فتح الرابط إلى أدق تفصيلة — Loading وProgress وTransitions محسوبة', s:'not_started'},
+    {id:'i9', t:'محرك الأدلة', d:'كل ملاحظة تمر بمسار: Observation → Behavior → Evidence → Business Impact → Hypothesis → Validation Plan', s:'not_started'},
+    {id:'i10', t:'نظام التجارب', d:'خارطة تجارب بدل توصيات: Experiment → Expected Behavior → Success Metric → Confidence Level → Priority', s:'not_started'},
+    {id:'i11', t:'المشاركة طويلة الأمد', d:'تحديث دوري للتقرير التنفيذي بعد أسبوع، وأسبوعين، وشهر من أول تسليم', s:'not_started'},
+    {id:'i12', t:'الملكية الفكرية', d:'المصطلحات المملوكة لنيكسورا ظاهرة باستمرار في كل الأصول', s:'not_started'}
+  ];
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let clients = [];
+let activity = [];
+let reviews = [];
+let counters = { reviewCounter:0 };
+let infra = [];
+let dailyLog = []; /* سجل الحضور والإرسال اليومي: {date, attendance:{alaa,abdo}, sent:{alaa,abdo}, notes} */
+let viewerFilter = 'all';
+let currentView = 'dashboard';
+let editingClientId = null;
+let isNewClient = false;
+let currentClientTab = 'info';
+let charts = {};
+
+/* ============================================================
+   STORAGE
+   ============================================================ */
+async function safeGet(key, fallback){
+  try{
+    const res = await window.storage.get(key, true);
+    if(res && res.value) return JSON.parse(res.value);
+    return fallback;
+  }catch(e){ return fallback; }
+}
+async function saveKey(key, value){
+  try{
+    const res = await window.storage.set(key, JSON.stringify(value), true);
+    if(!res) toast('تعذر حفظ البيانات — حاول مرة أخرى', true);
+  }catch(e){ toast('تعذر الحفظ — تحقق من الاتصال', true); }
+}
+/* ------------------------------------------------------------
+   حماية من التنفيذ المتوازي: كل استدعاءات saveClients() الآتية من
+   أكثر من مكان في نفس اللحظة (وهي كانت السبب الحقيقي في اختفاء
+   أول عميل أحيانًا — نداءان متزامنان لنفس الدالة كانا يتسابقان على
+   قراءة/كتابة نفس المفتاح) تُصفّ الآن في طابور واحد فعلي بدل ما
+   تُنفَّذ كلها في نفس اللحظة بشكل متزامن.
+   ------------------------------------------------------------ */
+let _saveClientsChain = Promise.resolve();
+function saveClients(){
+  _saveClientsChain = _saveClientsChain.then(function(){ return _saveClientsNow(); }).catch(function(e){ console.error('saveClients failed', e); });
+  return _saveClientsChain;
+}
+async function _saveClientsNow(){
+  /* دمج آمن بدل الاستبدال الكامل: نجيب أحدث نسخة من التخزين، وناخد لكل عميل
+     النسخة الأحدث فعليًا (بالمقارنة بـ lastActivity) بدل ما نكتب نسختنا المحلية
+     فوق أي تعديل ممكن يكون الشخص التاني عمله من جهازه في نفس اللحظة.
+     ملاحظة أساسية: أي عميل موجود محليًا (حتى لو التخزين البعيد فشل أو رجع
+     فارغًا) يبقى في المصفوفة النهائية دائمًا — لا يوجد أي مسار يمكن أن
+     "يسقط" عميلًا محليًا موجودًا فعلاً. */
+  let remote = null;
+  try{ remote = await safeGet('clients', null); }catch(e){ console.error('safeGet(clients) failed', e); }
+  const localSnapshot = clients.slice();
+  if(remote && Array.isArray(remote)){
+    const map = {};
+    remote.forEach(function(rc){ if(rc && rc.id) map[rc.id] = rc; });
+    localSnapshot.forEach(function(lc){
+      const rc = map[lc.id];
+      if(!rc || new Date(lc.lastActivity||0) >= new Date(rc.lastActivity||0)){
+        map[lc.id] = lc;
+      }
+      /* لو نسخة التخزين أحدث من نسختنا المحلية (يعني الشخص التاني عدّلها بعد
+         ما حمّلنا الصفحة)، نسيبها زي ما هي ومنكتبش نسختنا القديمة فوقها. */
+    });
+    clients = Object.keys(map).map(function(k){ return map[k]; });
+  } else {
+    clients = localSnapshot;
+  }
+  try{
+    await saveKey('clients', clients);
+  }catch(e){
+    console.error('saveKey(clients) failed', e);
+    toast('تعذّر حفظ بيانات العميل على الخادم — البيانات محفوظة محليًا فقط الآن، لا تُغلق الصفحة', true);
+  }
+}
+function saveActivity(){ return saveKey('activity_log', activity); }
+function saveReviews(){ return saveKey('weekly_reviews', reviews); }
+function saveCounters(){ return saveKey('counters', counters); }
+function saveInfra(){ return saveKey('infra_checklist', infra); }
+function saveDailyLog(){ return saveKey('daily_log', dailyLog); }
+
+async function loadState(){
+  clients  = await safeGet('clients', []);
+  activity = await safeGet('activity_log', []);
+  reviews  = await safeGet('weekly_reviews', []);
+  counters = await safeGet('counters', {reviewCounter:0});
+  const savedInfra = await safeGet('infra_checklist', null);
+  infra = savedInfra && savedInfra.length ? savedInfra : defaultInfra();
+  dailyLog = await safeGet('daily_log', []);
+  /* هجرة بيانات آمنة: أي عميل قديم محفوظ قبل إضافة المرحلة 5 لن يملك
+     الحقل s5 إطلاقًا — نضيفه فارغًا حتى لا ينهار أي كود يفترض وجوده. */
+  clients.forEach(function(c){ if(c.s5===undefined) c.s5=null; });
+  ensureTodayLog();
+  renderAll();
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function uid(p){ return p+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,7); }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function nowISO(){ return new Date().toISOString(); }
+function addDaysISO(dateStr, days){ if(!dateStr) return ''; const d=new Date(dateStr+'T00:00:00'); d.setDate(d.getDate()+days); return d.toISOString().slice(0,10); }
+function daysDiff(a,b){ return Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00'))/86400000); }
+function fmtDate(dateStr){ if(!dateStr) return '—'; try{ return new Date(dateStr+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short',year:'numeric'});}catch(e){return dateStr;} }
+function fmtDateShort(dateStr){ if(!dateStr) return '—'; try{ return new Date(dateStr+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'});}catch(e){return dateStr;} }
+/* صيغ عربية صحيحة نحويًا (واحد/اثنان/جمع قليل 3-10/جمع كثير 11+) بدل "2 يوم" أو "3 يوم" */
+function minsText(n){ if(n===1) return 'دقيقة واحدة'; if(n===2) return 'دقيقتين'; if(n>=3&&n<=10) return n+' دقائق'; return n+' دقيقة'; }
+function hoursText(n){ if(n===1) return 'ساعة واحدة'; if(n===2) return 'ساعتين'; if(n>=3&&n<=10) return n+' ساعات'; return n+' ساعة'; }
+function daysText(n){ if(n===1) return 'يوم واحد'; if(n===2) return 'يومين'; if(n>=3&&n<=10) return n+' أيام'; return n+' يومًا'; }
+function timeAgo(iso){
+  if(!iso) return '—';
+  const mins = Math.round((Date.now() - new Date(iso).getTime())/60000);
+  if(mins<1) return 'الآن';
+  if(mins<60) return 'منذ '+minsText(mins);
+  const hrs = Math.round(mins/60);
+  if(hrs<24) return 'منذ '+hoursText(hrs);
+  const days = Math.round(hrs/24);
+  if(days<30) return 'منذ '+daysText(days);
+  return fmtDateShort(iso.slice(0,10));
+}
+function esc(s){ if(s==null) return ''; return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function getPath(obj, path){ return path.split('.').reduce((o,k)=> (o==null?o:o[k]), obj); }
+function setPath(obj, path, value){ const parts = path.split('.'); let o=obj; for(let i=0;i<parts.length-1;i++){ o = o[parts[i]]; } o[parts[parts.length-1]] = value; }
+function toast(msg, isError){
+  const el = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  el.querySelector('svg').style.color = isError ? 'var(--red)' : 'var(--green)';
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+function filteredClients(){
+  return viewerFilter==='all' ? clients : clients.filter(c=>c.owner===viewerFilter);
+}
+function activeClients(){ return filteredClients().filter(c=>c.status==='active'); }
+
+/* ============================================================
+   DAILY FOLLOW-UP — الحضور والإرسال اليومي (يبدأ فعليًا من 22/7)
+   ============================================================ */
+function newDailyEntry(dateStr){
+  return { date:dateStr, attendance:{alaa:false,abdo:false}, sent:{alaa:0,abdo:0}, notes:'' };
+}
+/* يضمن وجود سجل اليوم الحالي دائمًا — يُستدعى عند التحميل وعند فتح شاشة المتابعة اليومية،
+   بحيث لا يفوت أي يوم عمل من السجل تلقائيًا دون أي إنشاء يدوي */
+function ensureTodayLog(){
+  const today = todayISO();
+  let entry = dailyLog.find(d=>d.date===today);
+  if(!entry){
+    entry = newDailyEntry(today);
+    dailyLog.push(entry);
+    dailyLog.sort(function(a,b){ return a.date<b.date?-1:1; });
+    saveDailyLog();
+  }
+  return entry;
+}
+function getTodayLog(){ return dailyLog.find(d=>d.date===todayISO()) || null; }
+function dailyStreak(){
+  /* عدد الأيام المتتالية (تنتهي بالأمس أو اليوم) التي تحقق فيها هدف الـ20 إرسال */
+  const sorted = dailyLog.slice().sort(function(a,b){ return a.date<b.date?1:-1; });
+  let streak = 0;
+  for(let i=0;i<sorted.length;i++){
+    const d = sorted[i];
+    const total = (d.sent.alaa||0)+(d.sent.abdo||0);
+    if(total>=DAILY_SEND_TARGET) streak++; else break;
+  }
+  return streak;
+}
+
+function createClient(data){
+  return {
+    id: uid('c'), name:data.name||'', store:data.store||'', niche:data.niche||'', owner:data.owner||'alaa',
+    createdAt: todayISO(), status:'active', stage:1, sub4:0,
+    s1:{msgSent:false,q1:false,q1text:'',q2:false,q2text:'',wait:false,completedAt:null},
+    s2:{reportReady:false,reviewNumber:null,pages:'',videoSent:false,hypothesisDocumented:false,engaged:false,sentAt:'',repliedAt:'',completedAt:null},
+    s3:{callBooked:false,callDate:'',callDone:false,notes:'',completedAt:null},
+    s4:{ t1:{done:false,date:'',notes:''}, t2:{trialStart:'',trialEnd:'',activated:false}, t3:{callDate:'',done:false,followUp:0,trust:0,system:0,consultation:0,trend:'',notes:''}, t4:{contractSent:false,signed:false,value:'',signDate:'',notes:''} },
+    s5:null, /* يُهيَّأ تلقائيًا فقط عند تحويل العميل إلى عميل حقيقي (توقيع العقد) — انظر markWon() */
+    lastActivity: nowISO(), notes:''
+  };
+}
+function createS5(){
+  return {
+    trialStart: todayISO(),
+    status: 'in_trial', /* in_trial → completed (تلقائيًا عند اكتمال اليوم 7) */
+    completedAt: null,
+    days: {}, /* '1'..'7' → {value:'', notes:''} — تُملأ يومًا بيوم، القيمة تُغذّي المؤشر البياني تلقائيًا */
+    hesitationResult:'', problems:'', fullResult:'', expected:'', notesWanted:'',
+    paymentMethod:'', amount:'', revenueSharePct:'', totalRevenue:''
+  };
+}
+function ensureS5Days(c){
+  if(!c.s5) return;
+  for(let i=1;i<=7;i++){ if(!c.s5.days[i]) c.s5.days[i] = {value:'', notes:''}; }
+}
+function findClient(id){ return clients.find(c=>c.id===id); }
+function logActivity(client, text){
+  activity.unshift({ id:uid('a'), clientId:client.id, clientName:client.name||'عميل بلا اسم', text, ts:nowISO() });
+  if(activity.length>200) activity = activity.slice(0,200);
+  client.lastActivity = nowISO();
+  saveActivity(); saveClients();
+}
+function stage1Done(c){ return c.s1.msgSent && c.s1.q1 && c.s1.q2 && c.s1.wait; }
+function stage2Done(c){ return c.s2.reportReady && c.s2.videoSent && c.s2.hypothesisDocumented; }
+function stage3Done(c){ return c.s3.callBooked && c.s3.callDone; }
+function stageProgress(c){
+  if(c.stage===1){ const arr=[c.s1.msgSent,c.s1.q1,c.s1.q2,c.s1.wait]; return {done:arr.filter(Boolean).length, total:4}; }
+  if(c.stage===2){ const arr=[c.s2.reportReady,c.s2.videoSent,c.s2.hypothesisDocumented,c.s2.engaged]; return {done:arr.filter(Boolean).length, total:4}; }
+  if(c.stage===3){ const arr=[c.s3.callBooked,c.s3.callDone]; return {done:arr.filter(Boolean).length, total:2}; }
+  if(c.stage===4){ return {done:c.sub4, total:4}; }
+  return {done:0,total:1};
+}
+
+/* ============================================================
+   RENDER — REFERENCE FLOWS
+   ============================================================ */
+function buildFlow(containerId, steps){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  let html = '';
+  steps.forEach(function(s,i){
+    const main = Array.isArray(s) ? s[0] : s;
+    const sub  = Array.isArray(s) ? s[1] : '';
+    html += '<div class="nx-flow-step"><div class="fn">'+String(i+1).padStart(2,'0')+'</div><div class="ft">'+esc(main)+'</div>'+(sub?'<div style="font-size:10px;color:var(--ink-faint);margin-top:4px;">'+esc(sub)+'</div>':'')+'</div>';
+    if(i<steps.length-1) html += '<div class="nx-flow-arrow">'+ICONS.arrow+'</div>';
+  });
+  el.innerHTML = html;
+}
+
+function renderStage1Static(){
+  const el = document.getElementById('stage1Ladder');
+  if(!el) return;
+  const items = [
+    {ic:'✋', t:'لا تُرسل شيئًا فور الرد بـ"نعم"', d:'لا تقرير، لا فيديو، لا رابط. هذه أول غلطة يقع فيها معظم الناس.'},
+    {ic:'١', t:'السؤال الاستشاري الأول', d:'"عند مراجعتك لمتجرك داخليًا، ما الذي تعطيه الأولوية عادة؟" — سؤال مستشار لا سؤال بيع.'},
+    {ic:'٢', t:'السؤال الاستشاري الثاني', d:'"هل أجريتم أي تحسينات على صفحة الدفع مؤخرًا أم بقيت التجربة كما هي؟"'},
+    {ic:'⏳', t:'انتظار مقصود ثم رسالة التسليم', d:'"ممتاز، هذا يعطيني سياقًا كافيًا. سأسجل الملاحظة بناءً عليه." — الانتظار يجعل الدماغ يربط الوقت بالمجهود.'}
+  ];
+  el.innerHTML = items.map(function(it){
+    return '<div class="nx-lrow"><div class="nx-lline"></div><div class="nx-lic" style="font-size:15px;">'+it.ic+'</div><div><div class="nx-ltitle">'+esc(it.t)+'</div><div class="nx-ldesc">'+esc(it.d)+'</div></div></div>';
+  }).join('');
+}
+function renderStage2Meta(){
+  document.getElementById('lastReviewNum').textContent = 'Review #' + String(counters.reviewCounter).padStart(3,'0');
+  document.getElementById('totalReviews').textContent = counters.reviewCounter;
+}
+
+/* ============================================================
+   RENDER — SIDEBAR BADGES
+   ============================================================ */
+function renderSidebarBadges(){
+  const fc = activeClients();
+  document.getElementById('badgeS1').textContent = fc.filter(c=>c.stage===1).length;
+  document.getElementById('badgeS2').textContent = fc.filter(c=>c.stage===2).length;
+  document.getElementById('badgeS3').textContent = fc.filter(c=>c.stage===3).length;
+  document.getElementById('badgeS4').textContent = fc.filter(c=>c.stage===4).length;
+  document.getElementById('badgeS5').textContent = filteredClients().filter(c=>c.status==='won' && c.s5 && c.s5.status==='in_trial').length;
+  const t = getTodayLog();
+  const sentToday = t ? (t.sent.alaa||0)+(t.sent.abdo||0) : 0;
+  document.getElementById('badgeDaily').textContent = sentToday+'/'+DAILY_SEND_TARGET;
+}
+
+/* ============================================================
+   CLIENT CARD / EMPTY STATE
+   ============================================================ */
+/* تاريخ دخول العميل إلى مرحلته الحالية (تقريبيًا) — تاريخ انتهاء
+   المرحلة السابقة، أو تاريخ الإضافة إذا كان لا يزال في المرحلة 1 */
+function stageEnteredAt(c){
+  if(c.stage===1) return c.createdAt;
+  if(c.stage===2) return (c.s1.completedAt||c.createdAt).slice(0,10);
+  if(c.stage===3) return (c.s2.completedAt||c.createdAt).slice(0,10);
+  if(c.stage===4) return (c.s3.completedAt||c.createdAt).slice(0,10);
+  return c.createdAt;
+}
+function stageBudgetInfo(c){
+  const budget = STAGE_TIME_BUDGET[c.stage] || 99;
+  const elapsed = Math.max(0, daysDiff(stageEnteredAt(c), todayISO()));
+  let cls = 'ok';
+  if(elapsed>budget) cls='over'; else if(elapsed===budget) cls='warn';
+  return {elapsed:elapsed, budget:budget, cls:cls};
+}
+function timeChip(c){
+  if(c.status!=='active') return '';
+  const b = stageBudgetInfo(c);
+  const totalDays = daysDiff(c.createdAt, todayISO());
+  const overallOver = totalDays>CONVERSION_TARGET_MAX;
+  const cls = overallOver ? 'over' : b.cls;
+  const label = overallOver
+    ? ('اليوم '+totalDays+' — تجاوز هدف 6-9 أيام')
+    : ('اليوم '+b.elapsed+' من '+b.budget+' بهذه المرحلة');
+  return '<span class="nx-time-chip '+cls+'">'+ICONS.clock+label+'</span>';
+}
+function clientCard(c){
+  const p = stageProgress(c);
+  const ownerCls = c.owner==='alaa' ? 'alaa' : 'abdo';
+  const initial = (c.name||'؟').trim().charAt(0);
+  const pct = p.total ? Math.round(p.done/p.total*100) : 0;
+  const extra = c.stage===4 ? '<div class="chip chip-accent" style="margin-top:6px;">'+esc(SUB4_LABEL[c.sub4]||'')+'</div>' : '';
+  return ''+
+  '<div class="nx-ccard" data-open-client="'+c.id+'" tabindex="0" role="button" aria-label="فتح ملف '+esc(c.name||'العميل')+'">'+
+    '<div class="nx-avatar '+ownerCls+'">'+esc(initial)+'</div>'+
+    '<div class="nx-ccard-main">'+
+      '<div class="nx-ccard-name">'+esc(c.name||'بدون اسم')+'</div>'+
+      '<div class="nx-ccard-store">'+esc(c.store||'—')+(c.niche?' · '+esc(c.niche):'')+'</div>'+
+      extra+
+      '<div style="margin-top:6px;">'+timeChip(c)+'</div>'+
+    '</div>'+
+    '<div class="nx-ccard-mid">'+
+      '<div class="nx-ccard-progress"><div class="lbl">'+p.done+' / '+p.total+' خطوات</div><div class="nx-pbar"><div class="nx-pbar-fill" style="width:'+pct+'%;"></div></div></div>'+
+      '<div class="nx-ccard-time">'+timeAgo(c.lastActivity)+'</div>'+
+    '</div>'+
+  '</div>';
+}
+function emptyState(msg, sub, showCta){
+  const cta = showCta===false ? '' : '<button class="nx-btn nx-btn-primary" onclick="document.getElementById(\'addClientBtn\').click()"><svg class="icon" viewBox="0 0 24 24" style="stroke:#fff;"><path d="M12 5v14M5 12h14"/></svg> أضف أول عميل</button>';
+  return '<div class="nx-empty">'+ICONS.empty+'<h3>'+esc(msg)+'</h3><p>'+esc(sub)+'</p>'+cta+'</div>';
+}
+
+/* ============================================================
+   RENDER — STAGE LISTS
+   ============================================================ */
+function renderStage1List(){
+  const list = activeClients().filter(c=>c.stage===1);
+  document.getElementById('stage1List').innerHTML = list.length ? list.map(clientCard).join('') : emptyState('لا يوجد عملاء في المرحلة الأولى الآن','أضف أول عميل عندما يرد بـ"نعم" على أول تواصل، وابدأ بتتبع السؤالين الاستشاريين.');
+}
+function renderStage2List(){
+  const list = activeClients().filter(c=>c.stage===2);
+  document.getElementById('stage2List').innerHTML = list.length ? list.map(clientCard).join('') : emptyState('لا يوجد عملاء في المرحلة الثانية الآن','العملاء الذين أنهوا المرحلة الأولى بنجاح يظهرون هنا تلقائيًا.', false);
+}
+function renderStage3List(){
+  const list = activeClients().filter(c=>c.stage===3);
+  document.getElementById('stage3List').innerHTML = list.length ? list.map(clientCard).join('') : emptyState('لا يوجد عملاء بانتظار المكالمة الأولى','العملاء الذين استلموا التقرير التنفيذي بنجاح يظهرون هنا تلقائيًا.', false);
+}
+function renderStage4List(){
+  const list = activeClients().filter(c=>c.stage===4);
+  const el = document.getElementById('stage4List');
+  if(!list.length){ el.innerHTML = emptyState('لا يوجد عملاء في المرحلة الرابعة الآن','العملاء الذين أتموا المكالمة الأولى بنجاح ينتقلون هنا تلقائيًا.', false); return; }
+  let html='';
+  [1,2,3,4].forEach(function(sub){
+    const group = list.filter(c=>c.sub4===sub);
+    if(!group.length) return;
+    html += '<div class="nx-group-head"><span class="gt">'+SUB4_LABEL[sub]+'</span><span class="gc">'+group.length+'</span></div>';
+    html += group.map(clientCard).join('');
+  });
+  el.innerHTML = html;
+}
+
+/* ============================================================
+   RENDER — STAGE 5 (7-DAY FREE TRIAL — POST-CONVERSION)
+   ============================================================ */
+function s5Card(c){
+  const dayNum = Math.min(s5DayNumber(c), 7);
+  const completed = c.s5.status==='completed';
+  const pct = Math.round((dayNum/7)*100);
+  const initial = (c.name||'؟').trim().charAt(0);
+  const ownerCls = c.owner==='alaa' ? 'alaa' : 'abdo';
+  return ''+
+  '<div class="nx-ccard" data-open-client="'+c.id+'" tabindex="0" role="button" aria-label="فتح ملف '+esc(c.name||'العميل')+'">'+
+    '<div class="nx-avatar '+ownerCls+'">'+esc(initial)+'</div>'+
+    '<div class="nx-ccard-main">'+
+      '<div class="nx-ccard-name">'+esc(c.name||'بدون اسم')+'</div>'+
+      '<div class="nx-ccard-store">'+esc(c.store||'—')+'</div>'+
+      '<div style="margin-top:6px;">'+(completed?'<span class="chip chip-green">اكتمل 7/7 ✓</span>':(dayNum>=4?'<span class="chip chip-amber">تجاوز اليوم 4</span>':'<span class="chip chip-accent">اليوم '+dayNum+'</span>'))+'</div>'+
+    '</div>'+
+    '<div class="nx-ccard-mid">'+
+      '<div class="nx-ccard-progress"><div class="lbl">يوم '+dayNum+' / 7</div><div class="nx-pbar"><div class="nx-pbar-fill" style="width:'+pct+'%;"></div></div></div>'+
+      '<div class="nx-ccard-time">'+(c.s5.totalRevenue?esc(c.s5.totalRevenue):'—')+'</div>'+
+    '</div>'+
+  '</div>';
+}
+function renderStage5List(){
+  const list = filteredClients().filter(c=>c.status==='won' && c.s5);
+  list.forEach(function(c){ s5AutoCheck(c); });
+  const active = list.filter(c=>c.s5.status!=='completed');
+  const done = list.filter(c=>c.s5.status==='completed');
+
+  const kpiEl = document.getElementById('s5KpiRow');
+  if(kpiEl){
+    const avgDay = active.length ? Math.round(active.reduce((a,c)=>a+Math.min(s5DayNumber(c),7),0)/active.length) : 0;
+    kpiEl.innerHTML = ''+
+      kpiCard('داخل التجربة الآن', active.length, '', 'لم تكتمل 7 أيام بعد')+
+      kpiCard('أكملوا 7 أيام بالكامل', done.length, done.length?'green':'', 'إجمالي منذ بداية النظام')+
+      kpiCard('تجاوزوا اليوم 4', active.filter(c=>s5DayNumber(c)>=4).length, '', 'أقرب للقرار النهائي')+
+      kpiCard('متوسط اليوم الحالي', active.length?avgDay:'—', '', 'عبر كل المتاجر النشطة في التجربة');
+  }
+
+  const activeEl = document.getElementById('s5ActiveList');
+  if(activeEl) activeEl.innerHTML = active.length ? active.map(s5Card).join('') : emptyState('لا يوجد متاجر داخل التجربة المجانية الآن','تبدأ هذه القائمة تلقائيًا فور تأكيد أول تعاقد من المرحلة 4.', false);
+  const doneEl = document.getElementById('s5CompletedList');
+  if(doneEl) doneEl.innerHTML = done.length ? done.map(s5Card).join('') : emptyState('لا يوجد متاجر أكملت الأسبوع كاملًا بعد','ستظهر هنا المتاجر التي وصلت لليوم السابع تلقائيًا دون أي إجراء يدوي.', false);
+
+  if(typeof Chart!=='undefined'){
+    const cv = document.getElementById('s5OverviewChart');
+    if(cv){
+      try{
+        if(charts.s5overview) charts.s5overview.destroy();
+        const labels = list.map(c=>c.name||c.store||'عميل');
+        const data = list.map(c=>Math.min(s5DayNumber(c),7));
+        const bg = list.map(c=> c.s5.status==='completed' ? '#1E9A6B' : (s5DayNumber(c)>=4?'#E8963C':'#3452FF'));
+        charts.s5overview = new Chart(cv, { type:'bar',
+          data:{ labels:labels, datasets:[{ label:'اليوم الحالي', data:data, backgroundColor:bg, borderRadius:8, maxBarThickness:34 }] },
+          options:{ indexAxis:'y', plugins:{legend:{display:false}}, scales:{ x:{beginAtZero:true, max:7, ticks:{stepSize:1, precision:0}}, y:{grid:{display:false}} } }
+        });
+      }catch(e){ console.error('s5OverviewChart failed', e); }
+    }
+  }
+}
+
+/* ============================================================
+   RENDER — DAILY FOLLOW-UP
+   ============================================================ */
+function renderDailyView(){
+  const today = ensureTodayLog();
+  const sentTotal = (today.sent.alaa||0)+(today.sent.abdo||0);
+  const pct = Math.min(100, Math.round(sentTotal/DAILY_SEND_TARGET*100));
+
+  const heroEl = document.getElementById('dailyHero');
+  if(heroEl){
+    const circ = 2*Math.PI*30;
+    heroEl.innerHTML = ''+
+    '<div class="nx-daily-hero-top">'+
+      '<div><div class="nx-daily-date">'+fmtDate(today.date)+'</div><div class="nx-daily-sub">هدف اليوم الثابت: إرسال أول تواصل إلى '+DAILY_SEND_TARGET+' عميلاً محتملاً جديدًا</div></div>'+
+      '<div style="text-align:left;"><div class="nx-daily-sub">الإجمالي اليوم</div><div class="nx-daily-date num">'+sentTotal+' / '+DAILY_SEND_TARGET+'</div></div>'+
+    '</div>'+
+    '<div class="nx-daily-big">'+
+      '<div class="nx-daily-ring-wrap"><svg width="76" height="76" viewBox="0 0 76 76">'+
+        '<circle cx="38" cy="38" r="30" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="8"/>'+
+        '<circle cx="38" cy="38" r="30" fill="none" stroke="'+(pct>=100?'#1E9A6B':'#3452FF')+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ-(pct/100*circ))+'" transform="rotate(-90 38 38)"/>'+
+        '<text x="38" y="43" text-anchor="middle" class="nx-daily-ring-num">'+pct+'%</text>'+
+      '</svg><div class="nx-daily-target-lbl">من الهدف</div></div>'+
+      '<div class="nx-daily-team">'+
+        TEAM.map(function(o){
+          const sent = today.sent[o]||0;
+          const attended = !!today.attendance[o];
+          const p = Math.min(100, Math.round(sent/DAILY_SEND_TARGET*100));
+          return '<div class="nx-attend-card">'+
+            '<div class="nx-attend-head"><div class="nx-attend-name"><span class="nx-avatar '+(o==='alaa'?'alaa':'abdo')+'" style="width:26px;height:26px;font-size:11px;">'+OWNER_LABEL[o].charAt(0)+'</span>'+OWNER_LABEL[o]+'</div>'+
+              '<button type="button" class="nx-attend-toggle'+(attended?' on':'')+'" data-attend="'+o+'">'+(attended?'✓ حاضر اليوم':'تسجيل الحضور')+'</button>'+
+            '</div>'+
+            '<div class="nx-sent-row">'+
+              '<button type="button" class="nx-sent-btn" data-sent-minus="'+o+'" aria-label="إنقاص">−</button>'+
+              '<input type="number" min="0" class="nx-sent-input" data-sent-input="'+o+'" value="'+sent+'">'+
+              '<button type="button" class="nx-sent-btn" data-sent-plus="'+o+'" aria-label="زيادة">+</button>'+
+              '<span class="nx-sent-lbl">من '+DAILY_SEND_TARGET+'</span>'+
+            '</div>'+
+            '<div class="nx-attend-pbar"><div class="nx-attend-pbar-fill" style="width:'+p+'%;"></div></div>'+
+          '</div>';
+        }).join('')+
+      '</div>'+
+    '</div>';
+  }
+
+  const streakEl = document.getElementById('dailyStreakRow');
+  if(streakEl){
+    const last14 = dailyLog.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,14);
+    const avg = last14.length ? Math.round(last14.reduce((a,d)=>a+(d.sent.alaa||0)+(d.sent.abdo||0),0)/last14.length) : 0;
+    const daysHitTarget = last14.filter(d=>((d.sent.alaa||0)+(d.sent.abdo||0))>=DAILY_SEND_TARGET).length;
+    streakEl.innerHTML = ''+
+      '<div class="nx-streak-chip"><div class="sl">سلسلة الأيام المحقّقة للهدف</div><div class="sv num">'+dailyStreak()+' يوم</div></div>'+
+      '<div class="nx-streak-chip"><div class="sl">متوسط الإرسال اليومي (آخر 14 يوم)</div><div class="sv num">'+avg+'</div></div>'+
+      '<div class="nx-streak-chip"><div class="sl">أيام حقّقت الهدف من آخر 14</div><div class="sv num">'+daysHitTarget+' / '+last14.length+'</div></div>';
+  }
+
+  const tasksEl = document.getElementById('dailyTasks');
+  if(tasksEl){
+    const attendedCount = TEAM.filter(o=>today.attendance[o]).length;
+    tasksEl.innerHTML = ''+
+      '<div class="nx-check"><input type="checkbox" disabled '+(sentTotal>=DAILY_SEND_TARGET?'checked':'')+'><div class="nx-check-body"><div class="nx-check-title'+(sentTotal>=DAILY_SEND_TARGET?' done':'')+'">إرسال '+DAILY_SEND_TARGET+' رسالة تواصل جديدة اليوم</div><div class="nx-check-desc">المهمة الأهم يوميًا — الحالي: '+sentTotal+' من '+DAILY_SEND_TARGET+'</div></div></div>'+
+      '<div class="nx-check"><input type="checkbox" disabled '+(attendedCount===TEAM.length?'checked':'')+'><div class="nx-check-body"><div class="nx-check-title'+(attendedCount===TEAM.length?' done':'')+'">تسجيل حضور كامل الفريق اليوم</div><div class="nx-check-desc">'+attendedCount+' من '+TEAM.length+' سجّلوا الحضور</div></div></div>'+
+      '<div class="nx-check"><input type="checkbox" disabled '+(activeClients().filter(c=>c.stage===1).length? '':'checked')+'><div class="nx-check-body"><div class="nx-check-title">متابعة كل عميل داخل المرحلة 1 اليوم</div><div class="nx-check-desc">أخطر مرحلة للتأخير — راجع قسم "يحتاج إجراء اليوم" في لوحة القيادة</div></div></div>';
+  }
+
+  const histEl = document.getElementById('dailyHistory');
+  if(histEl){
+    const rows = dailyLog.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,30);
+    histEl.innerHTML = rows.length ? rows.map(function(d){
+      const total = (d.sent.alaa||0)+(d.sent.abdo||0);
+      const met = total>=DAILY_SEND_TARGET;
+      return '<div class="nx-daily-row">'+
+        '<div>'+fmtDateShort(d.date)+'</div>'+
+        '<div class="num">'+(d.sent.alaa||0)+(d.attendance.alaa?' · حاضر':'')+'</div>'+
+        '<div class="num">'+(d.sent.abdo||0)+(d.attendance.abdo?' · حاضر':'')+'</div>'+
+        '<div class="num" style="font-weight:700;">'+total+'</div>'+
+        '<div>'+(met?'<span class="chip chip-green">تحقّق ✓</span>':'<span class="chip chip-amber">أقل من الهدف</span>')+'</div>'+
+      '</div>';
+    }).join('') : '<div style="padding:20px; text-align:center; color:var(--ink-faint); font-size:12.5px;">لا يوجد سجل بعد — يبدأ التسجيل تلقائيًا من اليوم.</div>';
+  }
+
+  if(typeof Chart!=='undefined'){
+    const cv = document.getElementById('dailySentChart');
+    if(cv){
+      try{
+        if(charts.dailySent) charts.dailySent.destroy();
+        const rows = dailyLog.slice().sort((a,b)=>a.date<b.date?-1:1).slice(-14);
+        const labels = rows.map(d=>fmtDateShort(d.date));
+        const totals = rows.map(d=>(d.sent.alaa||0)+(d.sent.abdo||0));
+        charts.dailySent = new Chart(cv, { type:'bar',
+          data:{ labels:labels, datasets:[
+            { label:'عدد المُرسَل', data:totals, backgroundColor: totals.map(t=>t>=DAILY_SEND_TARGET?'#1E9A6B':'#3452FF'), borderRadius:8, maxBarThickness:28 },
+            { label:'الهدف اليومي', data:labels.map(()=>DAILY_SEND_TARGET), type:'line', borderColor:'#D9534F', borderDash:[6,4], pointRadius:0, borderWidth:1.5 }
+          ]},
+          options:{ plugins:{legend:{position:'bottom'}}, scales:{ x:{grid:{display:false}}, y:{beginAtZero:true, ticks:{precision:0}} } }
+        });
+      }catch(e){ console.error('dailySentChart failed', e); }
+    }
+  }
+}
+
+/* ============================================================
+   RENDER — INFRA (STAGE 3 BUSINESS CHECKLIST)
+   ============================================================ */
+function renderInfra(){
+  const el = document.getElementById('infraList');
+  el.innerHTML = infra.map(function(item){
+    const statusChip = item.s==='done' ? '<span class="chip chip-green">مكتمل</span>' : item.s==='in_progress' ? '<span class="chip chip-amber">قيد البناء</span>' : '<span class="chip chip-neutral">لم يبدأ</span>';
+    return '<div class="nx-infra">'+
+      '<div class="nx-infra-n">'+item.id.replace('i','')+'</div>'+
+      '<div class="nx-infra-body"><div class="nx-infra-title">'+esc(item.t)+' '+statusChip+'</div><div class="nx-infra-desc">'+esc(item.d)+'</div></div>'+
+      '<div class="nx-infra-select"><select data-infra="'+item.id+'">'+
+        '<option value="not_started"'+(item.s==='not_started'?' selected':'')+'>لم يبدأ</option>'+
+        '<option value="in_progress"'+(item.s==='in_progress'?' selected':'')+'>قيد البناء</option>'+
+        '<option value="done"'+(item.s==='done'?' selected':'')+'>مكتمل</option>'+
+      '</select></div>'+
+    '</div>';
+  }).join('');
+  const doneCount = infra.filter(i=>i.s==='done').length;
+  const pct = infra.length ? Math.round(doneCount/infra.length*100) : 0;
+  const circ = 2*Math.PI*27;
+  const ring = document.getElementById('infraGaugeRing');
+  if(ring){ ring.style.strokeDasharray = circ; ring.style.strokeDashoffset = circ - (pct/100*circ); }
+  const num = document.getElementById('infraGaugeNum'); if(num) num.textContent = pct+'%';
+}
+
+/* ============================================================
+   RENDER — CLIENTS TABLE
+   ============================================================ */
+function renderClientsTable(){
+  const searchVal = (document.getElementById('clientSearch').value||'').trim().toLowerCase();
+  const stageFilter = document.getElementById('filterStage').value;
+  let list = filteredClients().filter(function(c){
+    if(searchVal){
+      const hay = ((c.name||'')+' '+(c.store||'')+' '+(c.niche||'')).toLowerCase();
+      if(hay.indexOf(searchVal)===-1) return false;
+    }
+    if(stageFilter==='all') return true;
+    if(stageFilter==='won') return c.status==='won';
+    if(stageFilter==='lost') return c.status==='lost';
+    return c.status==='active' && String(c.stage)===stageFilter;
+  });
+  list = list.slice().sort(function(a,b){ return new Date(b.lastActivity)-new Date(a.lastActivity); });
+  const tbody = document.getElementById('clientsTableBody');
+  const emptyEl = document.getElementById('clientsEmpty');
+  if(!list.length){
+    tbody.innerHTML = '';
+    emptyEl.innerHTML = emptyState('لا توجد نتائج مطابقة','جرّب تغيير الفلاتر، أو أضف عميلًا جديدًا لتبدأ.');
+    return;
+  }
+  emptyEl.innerHTML = '';
+  tbody.innerHTML = list.map(function(c){
+    const stageTxt = c.status==='won' ? '<span class="chip chip-green">تم التعاقد</span>' : c.status==='lost' ? '<span class="chip chip-red">متوقف</span>' : '<span class="chip chip-accent">'+STAGE_LABEL[c.stage]+(c.stage===4?' · '+SUB4_LABEL[c.sub4]:'')+'</span>';
+    const p = stageProgress(c);
+    const pct = p.total ? Math.round(p.done/p.total*100) : 0;
+    return '<tr data-open-client="'+c.id+'" tabindex="0" role="button" aria-label="فتح ملف '+esc(c.name||'العميل')+'">'+
+      '<td><div class="nx-tname">'+esc(c.name||'بدون اسم')+'</div><div class="nx-tsub">'+esc(c.store||'—')+'</div></td>'+
+      '<td><span class="chip chip-neutral">'+OWNER_LABEL[c.owner]+'</span></td>'+
+      '<td>'+stageTxt+'</td>'+
+      '<td style="min-width:110px;"><div class="nx-pbar"><div class="nx-pbar-fill" style="width:'+pct+'%;"></div></div></td>'+
+      '<td class="nx-tsub">'+timeAgo(c.lastActivity)+'</td>'+
+      '<td>'+(c.status==='active'?'<span class="chip chip-accent">نشط</span>':(c.status==='won'?'<span class="chip chip-green">فائز</span>':'<span class="chip chip-neutral">متوقف</span>'))+'</td>'+
+    '</tr>';
+  }).join('');
+}
+
+/* ============================================================
+   RENDER — GLOSSARY / IDENTITY / SOPS / RULES
+   ============================================================ */
+function renderGlossary(){
+  document.getElementById('alwaysWords').innerHTML = ALWAYS_WORDS.map(w=>'<span class="chip chip-green">'+esc(w)+'</span>').join('');
+  document.getElementById('neverWords').innerHTML  = NEVER_WORDS.map(w=>'<span class="chip chip-red">'+esc(w)+'</span>').join('');
+  document.getElementById('glossaryTable').innerHTML = GLOSSARY_PAIRS.map(function(p){
+    return '<div class="nx-gloss-row"><div class="nx-gloss-new">'+esc(p[0])+'</div><div class="nx-gloss-arrow">←</div><div class="nx-gloss-old">'+esc(p[1])+'</div></div>';
+  }).join('');
+}
+function renderIdentity(){
+  document.getElementById('ipChips').innerHTML = IP_TERMS.map(t=>'<span class="nx-ip-chip">'+esc(t)+'</span>').join('');
+}
+function renderSOPs(){
+  document.getElementById('sopList').innerHTML = SOPS.map(function(s,i){
+    return '<div class="nx-sop"><div class="nx-sop-head"><div class="nx-sop-num">'+String(i+1).padStart(2,'0')+'</div><div><div class="nx-sop-title">'+esc(s.t)+'</div><div class="nx-sop-goal">'+esc(s.goal)+'</div></div></div>'+
+    '<ul class="nx-sop-steps">'+s.steps.map(function(st){return '<li>'+esc(st)+'</li>';}).join('')+'</ul>'+
+    '<div class="nx-sop-foot"><b>الخطأ الشائع:</b> '+esc(s.mistake)+'<br><b>المخرج المتوقع:</b> '+esc(s.output)+'</div></div>';
+  }).join('');
+}
+function renderRules(){
+  document.getElementById('ruleList').innerHTML = RULES.map(function(r){
+    return '<div class="nx-rule"><div class="nx-rule-if">'+esc(r.i)+'</div><div class="nx-rule-body">'+r.b.replace(/←/g,'<b>←</b>')+'</div></div>';
+  }).join('');
+}
+
+/* ============================================================
+   RENDER — DASHBOARD
+   ============================================================ */
+function kpiCard(label, val, trendCls, sub){
+  return '<div class="nx-kpi"><div class="k-label">'+esc(label)+'</div><div class="k-val num">'+val+'</div>'+
+   (trendCls ? '<div class="k-trend"><span class="chip chip-'+trendCls+'" style="padding:3px 9px;">'+esc(sub)+'</span></div>' : '<div class="k-trend" style="color:var(--ink-faint);">'+esc(sub)+'</div>')+
+  '</div>';
+}
+function computeActionNeeded(){
+  const items = [];
+  const list = filteredClients().filter(c=>c.status==='active');
+  const today = todayISO();
+  list.forEach(function(c){
+    if(c.stage===4 && c.sub4===2 && c.s4.t2.trialStart){
+      const start = c.s4.t2.trialStart;
+      const mid = addDaysISO(start,3);
+      const end = addDaysISO(start,7);
+      if(today>=end){
+        items.push({sev:'red', text:'<b>'+esc(c.name||'عميل')+'</b> — انتهت مدة التجربة (7 أيام) دون تسجيل مكالمة المنتصف أو قرار', id:c.id});
+      } else if(today>=mid){
+        items.push({sev:'amber', text:'<b>'+esc(c.name||'عميل')+'</b> — موعد مكالمة منتصف التجربة مستحق الآن', id:c.id});
+      }
+    }
+    if(c.stage===3 && c.s3.callBooked && !c.s3.callDone && c.s3.callDate && c.s3.callDate<=today){
+      items.push({sev:'amber', text:'<b>'+esc(c.name||'عميل')+'</b> — موعد مكالمة الاستشارة الأولى حان أو تجاوز موعده', id:c.id});
+    }
+    if(c.stage===1){
+      const days = Math.floor((Date.now()-new Date(c.lastActivity).getTime())/86400000);
+      if(days>=1){
+        items.push({sev: days>=2?'red':'amber', text:'<b>'+esc(c.name||'عميل')+'</b> — بلا أي تقدّم منذ '+daysText(days)+' في المرحلة الأولى — هذه أخطر مرحلة للتأخير لأنها تحدد هل سيبقى العميل فضوليًا أم يغادر', id:c.id});
+      }
+    }
+    if(c.stage===2){
+      const days = Math.floor((Date.now()-new Date(c.lastActivity).getTime())/86400000);
+      if(days>=2){
+        items.push({sev: days>=4?'red':'amber', text:'<b>'+esc(c.name||'عميل')+'</b> — تجاوز مهلة الـ48 ساعة الموثّقة في SOPs دون رد على التقرير (منذ '+daysText(days)+')', id:c.id});
+      }
+    }
+  });
+  items.sort(function(a,b){ return (a.sev==='red'?0:1) - (b.sev==='red'?0:1); });
+  return items;
+}
+function renderDashboard(){
+  const list = activeClients();
+  const totalActive = list.length;
+  const actionItems = computeActionNeeded();
+  const now = new Date();
+  const wonThisMonth = filteredClients().filter(function(c){
+    if(c.status!=='won' || !c.s4.t4.signDate) return false;
+    const d = new Date(c.s4.t4.signDate+'T00:00:00');
+    return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
+  }).length;
+  const trendsSet = filteredClients().filter(c=>c.s4.t3.trend);
+  const upCount = trendsSet.filter(c=>c.s4.t3.trend==='up').length;
+  const trendHealth = trendsSet.length ? Math.round(upCount/trendsSet.length*100) : null;
+
+  document.getElementById('kpiRow').innerHTML = ''+
+    kpiCard('عملاء نشطون الآن', totalActive, '', 'إجمالي العملاء داخل مسار تأثير الهالة')+
+    kpiCard('يحتاج إجراء اليوم', actionItems.length, actionItems.length?'amber':'', actionItems.length?'مستحق الآن':'لا يوجد مستحقات')+
+    kpiCard('صفقات موقّعة هذا الشهر', wonThisMonth, wonThisMonth?'green':'', 'من محطة 4.4 — العقد والإتمام')+
+    kpiCard('صحة تأثير التردد', trendHealth===null?'—':trendHealth+'%', trendHealth===null?'':(trendHealth>=60?'green':trendHealth>=35?'amber':'red'), trendHealth===null?'لا توجد بيانات كافية بعد':'من مكالمات المنتصف المسجّلة');
+
+  const counts = [1,2,3,4].map(s=>list.filter(c=>c.stage===s).length);
+  const max = Math.max(1, counts[0],counts[1],counts[2],counts[3]);
+  const labels = ['المرحلة 1<br>الانطباع','المرحلة 2<br>الاستشارة','المرحلة 3<br>التشغيل','المرحلة 4<br>الثقة'];
+  document.getElementById('funnelChart').innerHTML = counts.map(function(n,i){
+    const h = Math.max(6, Math.round(n/max*140));
+    return '<div class="nx-funnel-col"><div class="nx-funnel-n num">'+n+'</div><div class="nx-funnel-bar" style="height:'+h+'px;"></div><div class="nx-funnel-lbl">'+labels[i]+'</div></div>';
+  }).join('');
+
+  document.getElementById('teamSplit').innerHTML = ['alaa','abdo'].map(function(o){
+    const cnt = clients.filter(c=>c.owner===o && c.status==='active').length;
+    return '<div class="nx-teamrow"><div class="nx-avatar '+(o==='alaa'?'alaa':'abdo')+'">'+OWNER_LABEL[o].charAt(0)+'</div><div class="tinfo"><div class="tname">'+OWNER_LABEL[o]+'</div><div class="trole">'+(o==='alaa'?'مالك النظام':'شريك التشغيل')+'</div></div><div class="tcount num">'+cnt+'</div></div>';
+  }).join('');
+
+  const anEl = document.getElementById('actionNeeded');
+  anEl.innerHTML = actionItems.length ? actionItems.slice(0,8).map(function(it){
+    return '<div class="nx-alert-item '+(it.sev==='red'?'red':'')+'" data-open-client="'+it.id+'" style="cursor:pointer;" tabindex="0" role="button">'+(it.sev==='red'?ICONS.warn:ICONS.clock)+'<div class="nx-alert-txt">'+it.text+'</div></div>';
+  }).join('') : '<div style="text-align:center; padding:26px 10px; color:var(--ink-faint); font-size:12.5px;">'+ICONS.check+'<div style="margin-top:8px;">لا توجد مستحقات اليوم — كل شيء تحت السيطرة</div></div>';
+
+  const clientIds = filteredClients().map(c=>c.id);
+  const feed = viewerFilter==='all' ? activity : activity.filter(a=>clientIds.indexOf(a.clientId)!==-1);
+  document.getElementById('activityFeed').innerHTML = feed.length ? feed.slice(0,20).map(function(a){
+    return '<div class="nx-activity"><div class="nx-activity-dot"></div><div><div class="nx-activity-txt"><b>'+esc(a.clientName)+'</b> — '+esc(a.text)+'</div><div class="nx-activity-time">'+timeAgo(a.ts)+'</div></div></div>';
+  }).join('') : '<div style="text-align:center; padding:20px; color:var(--ink-faint); font-size:12.5px;">لا يوجد نشاط مسجل بعد</div>';
+}
+
+/* ============================================================
+   RENDER — METRICS
+   ============================================================ */
+function avgDaysInStage(list, n){
+  const vals = [];
+  list.forEach(function(c){
+    if(n===1 && c.s1.completedAt) vals.push(daysDiff(c.createdAt, c.s1.completedAt.slice(0,10)));
+    if(n===2 && c.s2.completedAt) vals.push(daysDiff((c.s1.completedAt||c.createdAt).slice(0,10), c.s2.completedAt.slice(0,10)));
+    if(n===3 && c.s3.completedAt) vals.push(daysDiff((c.s2.completedAt||c.createdAt).slice(0,10), c.s3.completedAt.slice(0,10)));
+    if(n===4 && c.status==='won' && c.s4.t4.signDate) vals.push(daysDiff((c.s3.completedAt||c.createdAt).slice(0,10), c.s4.t4.signDate));
+  });
+  if(!vals.length) return null;
+  return Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
+}
+function renderMetrics(){
+  const canvasIds = ['conversionChart','trendChart','teamChart'];
+  if(typeof Chart==='undefined'){
+    canvasIds.forEach(function(id){
+      const cv = document.getElementById(id);
+      if(cv && cv.tagName==='CANVAS' && cv.parentElement){
+        cv.parentElement.innerHTML = '<div style="height:100%; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--ink-faint); font-size:12px; line-height:1.7; padding:16px;">'+ICONS.warn+'<br>تعذّر تحميل مكتبة الرسوم البيانية من الإنترنت.<br>تحقّق من الاتصال ثم أعد فتح الصفحة.</div>';
+      }
+    });
+    return;
+  }
+  const list = filteredClients();
+  const total = list.length;
+  const reached = [1,2,3,4].map(function(n){ return list.filter(c=>c.stage>=n).length; });
+  const won = list.filter(c=>c.status==='won').length;
+  const fontCfg = {family:'IBM Plex Sans Arabic', size:11};
+
+  try{
+    const ctx1 = document.getElementById('conversionChart');
+    if(charts.conv) charts.conv.destroy();
+    const pct = function(n,d){ return d ? Math.round(n/d*100) : 0; };
+    const stepConv = [100, pct(reached[1],reached[0]), pct(reached[2],reached[1]), pct(reached[3],reached[2]), pct(won,reached[3])];
+    charts.conv = new Chart(ctx1, { type:'bar',
+      data:{ labels:['المرحلة 1 (القاعدة)','1 ← 2','2 ← 3','3 ← 4','4 ← تعاقد'],
+        datasets:[{ data:stepConv, backgroundColor:'#3452FF', borderRadius:8, maxBarThickness:34 }]},
+      options:{ plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(ctx){ return ctx.parsed.y+'%'; }}}},
+        scales:{ x:{ticks:{font:fontCfg}, grid:{display:false}}, y:{beginAtZero:true, max:100, ticks:{precision:0, font:fontCfg, callback:function(v){return v+'%';}}} } }
+    });
+  }catch(e){}
+
+  try{
+    const ctx2 = document.getElementById('trendChart');
+    if(charts.trend) charts.trend.destroy();
+    const tset = list.filter(c=>c.s4.t3.trend);
+    const up = tset.filter(c=>c.s4.t3.trend==='up').length;
+    const flat = tset.filter(c=>c.s4.t3.trend==='flat').length;
+    const down = tset.filter(c=>c.s4.t3.trend==='down').length;
+    charts.trend = new Chart(ctx2, { type:'doughnut',
+      data:{ labels:['زاد','ثابت','قلّ'], datasets:[{data:[up||0,flat||0,down||0], backgroundColor:['#1E9A6B','#E8963C','#D9534F'], borderWidth:0}]},
+      options:{ plugins:{legend:{position:'bottom', labels:{font:fontCfg}}} } });
+  }catch(e){}
+
+  try{
+    const ctx3 = document.getElementById('teamChart');
+    if(charts.team) charts.team.destroy();
+    const teamActive = ['alaa','abdo'].map(function(o){ return clients.filter(c=>c.owner===o && c.status==='active').length; });
+    const teamWon = ['alaa','abdo'].map(function(o){ return clients.filter(c=>c.owner===o && c.status==='won').length; });
+    charts.team = new Chart(ctx3, { type:'bar',
+      data:{ labels:['علاء','عبدالرحمن'], datasets:[
+        {label:'عملاء نشطون', data:teamActive, backgroundColor:'#3452FF', borderRadius:8},
+        {label:'صفقات موقّعة', data:teamWon, backgroundColor:'#1E9A6B', borderRadius:8}
+      ]}, options:{ plugins:{legend:{position:'bottom', labels:{font:fontCfg}}}, scales:{ x:{ticks:{font:fontCfg}, grid:{display:false}}, y:{beginAtZero:true, ticks:{precision:0, font:fontCfg}} } } });
+  }catch(e){}
+
+  const rows = [['المرحلة 1', avgDaysInStage(list,1)], ['المرحلة 2', avgDaysInStage(list,2)], ['المرحلة 3', avgDaysInStage(list,3)], ['المرحلة 4 (حتى التعاقد)', avgDaysInStage(list,4)]];
+  document.getElementById('avgDaysList').innerHTML = rows.map(function(r){
+    return '<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--line-soft);"><span style="font-size:13px; color:var(--ink-soft);">'+r[0]+'</span><span style="font-family:var(--serif); font-weight:600;">'+(r[1]===null?'— لا توجد بيانات بعد':r[1]+' يوم')+'</span></div>';
+  }).join('');
+}
+
+/* ============================================================
+   RENDER — WEEKLY REVIEW
+   ============================================================ */
+function getWeekLabel(d){
+  const onejan = new Date(d.getFullYear(),0,1);
+  const week = Math.ceil((((d-onejan)/86400000)+onejan.getDay()+1)/7);
+  return d.getFullYear()+' - W'+week;
+}
+function reviewField(label, val){
+  return '<div><div style="font-size:11px; font-weight:700; color:var(--ink-faint); margin-bottom:5px;">'+esc(label)+'</div><div style="font-size:12.5px; color:var(--ink-soft); line-height:1.6;">'+esc(val||'—')+'</div></div>';
+}
+function renderReview(){
+  const list = filteredClients();
+  const weekAgo = new Date(Date.now()-7*86400000);
+  const newThisWeek = list.filter(c=>new Date(c.createdAt+'T00:00:00')>=weekAgo).length;
+  const advancedThisWeek = activity.filter(a=>a.text.indexOf('انتقل')!==-1 && new Date(a.ts)>=weekAgo).length;
+  const wonThisWeek = list.filter(c=>c.status==='won' && c.s4.t4.signDate && new Date(c.s4.t4.signDate+'T00:00:00')>=weekAgo).length;
+  document.getElementById('reviewAutoStats').innerHTML = ''+
+    kpiCard('عملاء جدد', newThisWeek,'','آخر 7 أيام')+
+    kpiCard('انتقالات بين المراحل', advancedThisWeek,'','آخر 7 أيام')+
+    kpiCard('صفقات موقّعة', wonThisWeek, wonThisWeek?'green':'', 'آخر 7 أيام');
+
+  const hEl = document.getElementById('reviewHistory');
+  if(!reviews.length){ hEl.innerHTML = emptyState('لا توجد مراجعات مسجّلة بعد','ابدأ أول مراجعة أسبوعية بين علاء وعبدالرحمن الآن.', false); return; }
+  hEl.innerHTML = reviews.slice().sort(function(a,b){return new Date(b.createdAt)-new Date(a.createdAt);}).map(function(r){
+    return '<div class="nx-card" style="margin-bottom:14px;">'+
+      '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">'+
+        '<div class="nx-card-title">أسبوع '+esc(r.weekLabel)+'</div>'+
+        '<span class="chip chip-neutral">سجّلها '+OWNER_LABEL[r.filledBy]+'</span>'+
+      '</div>'+
+      '<div class="nx-grid-2">'+
+        reviewField('ما الذي نجح؟', r.worked)+reviewField('ما الذي فشل؟', r.failed)+
+        reviewField('ما السبب؟', r.reason)+reviewField('ما التحسين المطلوب؟', r.improve)+
+        reviewField('ما الذي سنوقفه؟', r.stop)+reviewField('ما الذي سنضاعفه؟', r.double)+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+/* ============================================================
+   RENDER ALL
+   ============================================================ */
+/* كل دالة عرض تُنفَّذ الآن داخل try/catch منفصل: فشل رسم أي عنصر واحد
+   (مثلاً رسم بياني بلا بيانات كافية) لا يجب أبدًا أن يمنع باقي الشارات
+   والقوائم (وعلى رأسها شارة عدد عملاء المرحلة الأولى) من التحديث. هذا
+   جزء أساسي من إصلاح مشكلة عدم ظهور العميل الأول بعد إضافته. */
+function safeRender(name, fn){
+  try{ fn(); }catch(e){ console.error('renderAll: '+name+' failed', e); }
+}
+function renderAll(){
+  safeRender('renderSidebarBadges', renderSidebarBadges);
+  safeRender('renderDashboard', renderDashboard);
+  safeRender('flows', function(){
+    buildFlow('flowPsychology', PSYCH_FLOW);
+    buildFlow('flowDecision', DECISION_FLOW);
+    buildFlow('flowFull', FULL_FLOW);
+    buildFlow('flowThinking', THINKING_FLOW);
+    buildFlow('flowCall', CALL_FLOW);
+  });
+  safeRender('renderStage1Static', renderStage1Static);
+  safeRender('renderStage1List', renderStage1List);
+  safeRender('renderStage2Meta', renderStage2Meta);
+  safeRender('renderStage2List', renderStage2List);
+  safeRender('renderInfra', renderInfra);
+  safeRender('renderStage3List', renderStage3List);
+  safeRender('renderStage4List', renderStage4List);
+  safeRender('renderStage5List', renderStage5List);
+  safeRender('renderDailyView', renderDailyView);
+  safeRender('renderClientsTable', renderClientsTable);
+  safeRender('renderGlossary', renderGlossary);
+  safeRender('renderIdentity', renderIdentity);
+  safeRender('renderSOPs', renderSOPs);
+  safeRender('renderRules', renderRules);
+  safeRender('renderMetrics', renderMetrics);
+  safeRender('renderReview', renderReview);
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+const VIEW_TITLES = {
+  dashboard:['NEXORA OPERATING SYSTEM','لوحة القيادة'],
+  journey:['الإطار المرجعي','رحلة العميل النفسية'],
+  stage1:['Chapter 01','المرحلة 1 · تصميم الانطباع الأول'],
+  stage2:['Chapter 02','المرحلة 2 · تجربة الاستشارة'],
+  stage3:['Chapter 03','المرحلة 3 · نظام التشغيل الاستشاري'],
+  stage4:['Chapter 04','المرحلة 4 · أخذ ثقة العميل'],
+  clients:['قاعدة البيانات','قاعدة العملاء'],
+  glossary:['المرجع الثابت','قاموس اللغة الاستشارية'],
+  identity:['المرجع الثابت','الهوية والملكية الفكرية'],
+  sops:['العمليات الثابتة','SOPs وقواعد القرار'],
+  metrics:['التحليلات','المقاييس والتحليلات'],
+  review:['المراجعة الدورية','المراجعة الأسبوعية']
+};
+function setView(view){
+  currentView = view;
+  document.querySelectorAll('.nx-view').forEach(function(v){ v.classList.remove('active'); });
+  const target = document.getElementById('view-'+view);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.nx-nav-item').forEach(function(a){ a.classList.toggle('active', a.dataset.view===view); });
+  document.getElementById('topEyebrow').textContent = VIEW_TITLES[view][0];
+  document.getElementById('topTitle').textContent = VIEW_TITLES[view][1];
+  document.getElementById('sidebar').classList.remove('open');
+  if(view==='metrics') renderMetrics();
+  window.scrollTo(0,0);
+}
+
+/* ============================================================
+   CLIENT MODAL — TAB BUILDERS
+   ============================================================ */
+function check(field, checked, title, desc){
+  return '<div class="nx-check"><input type="checkbox" data-check="'+field+'" '+(checked?'checked':'')+'><div class="nx-check-body"><div class="nx-check-title'+(checked?' done':'')+'">'+esc(title)+'</div>'+(desc?'<div class="nx-check-desc">'+esc(desc)+'</div>':'')+'</div></div>';
+}
+function sectionHead(t){ return '<div style="font-family:var(--serif); font-weight:600; font-size:14.5px; margin:6px 0 12px; color:var(--accent-ink);">'+esc(t)+'</div>'; }
+function scoreRow(field, label, val){
+  let dots='';
+  for(let i=1;i<=5;i++){ dots += '<div class="nx-score-dot'+(i<=val?' on':'')+'" data-score="'+field+'" data-val="'+i+'" tabindex="0" role="button" aria-label="'+label+' '+i+' من 5">'+i+'</div>'; }
+  return '<div class="nx-field"><label>'+esc(label)+'</label><div class="nx-score">'+dots+'</div></div>';
+}
+function trendRow(val){
+  function opt(key,label,symbol){
+    const cls = val===key ? ('nx-trend '+key) : 'nx-trend';
+    return '<div class="'+cls+'" data-trend="'+key+'" tabindex="0" role="button" aria-pressed="'+(val===key)+'">'+symbol+' '+label+'</div>';
+  }
+  return '<div class="nx-field"><label>اتجاه تأثير التردد منذ بدء التجربة</label><div style="display:flex; gap:8px; flex-wrap:wrap;">'+opt('up','زاد','▲')+opt('flat','ثابت','—')+opt('down','قلّ','▼')+'</div></div>';
+}
+function tabInfo(c){
+  return ''+
+  '<div class="nx-field-row">'+
+    '<div class="nx-field"><label>اسم العميل</label><input type="text" data-field="name" value="'+esc(c.name)+'" placeholder="مثال: سارة أحمد"></div>'+
+    '<div class="nx-field"><label>اسم المتجر</label><input type="text" data-field="store" value="'+esc(c.store)+'" placeholder="مثال: Sol & Ivy"></div>'+
+  '</div>'+
+  '<div class="nx-field-row">'+
+    '<div class="nx-field"><label>المجال / التخصص</label><input type="text" data-field="niche" value="'+esc(c.niche)+'" placeholder="مثال: أزياء، عناية بالبشرة..."></div>'+
+    '<div class="nx-field"><label>المسؤول عن المتابعة</label><select data-field="owner"><option value="alaa"'+(c.owner==='alaa'?' selected':'')+'>علاء</option><option value="abdo"'+(c.owner==='abdo'?' selected':'')+'>عبدالرحمن</option></select></div>'+
+  '</div>'+
+  (isNewClient ? '<div class="nx-hint">سيبدأ هذا العميل تلقائيًا من المرحلة 1 · تصميم الانطباع الأول.</div>' : '<div class="nx-hint">بدأ التواصل في '+fmtDate(c.createdAt)+' · الحالة الحالية: '+(c.status==='active'?STAGE_LABEL[c.stage]+(c.stage===4?' — '+SUB4_LABEL[c.sub4]:''):(c.status==='won'?'تم التعاقد ✓':'متوقف / مؤرشف'))+'</div>')+
+  '<div class="nx-divider"></div>'+
+  '<div class="nx-field nx-field-disabled">'+
+    '<label><span class="nx-soon-tag">قريبًا — غير مفعّلة</span>التقرير المخصص لهذا المتجر</label>'+
+    '<input type="file" disabled aria-disabled="true">'+
+    '<div class="nx-hint">هذه الخانة مكانها محجوز فقط بناءً على طلبك — لإرفاق تقرير Nexora Checkout Intelligence الخاص بهذا المتجر لاحقًا داخل ملفه مباشرة. لم يتم تفعيلها بعد ولا تُخزَّن فيها أي بيانات حاليًا.</div>'+
+  '</div>';
+}
+function tabS1(c){
+  const done = stage1Done(c);
+  return ''+
+  check('s1.msgSent', c.s1.msgSent, 'الرسالة الأولى أُرسلت', 'بدون أي تقرير أو رابط أو فيديو مرفق')+
+  '<div class="nx-field"><label>إجابة السؤال الاستشاري الأول</label><textarea data-field="s1.q1text" placeholder="عند مراجعتك لمتجرك داخليًا، ما الذي تعطيه الأولوية عادة؟">'+esc(c.s1.q1text)+'</textarea></div>'+
+  check('s1.q1', c.s1.q1, 'السؤال الأول تم طرحه والإجابة مسجلة', '')+
+  '<div class="nx-field"><label>إجابة السؤال الاستشاري الثاني</label><textarea data-field="s1.q2text" placeholder="هل أجريتم أي تحسينات على صفحة الدفع مؤخرًا؟">'+esc(c.s1.q2text)+'</textarea></div>'+
+  check('s1.q2', c.s1.q2, 'السؤال الثاني تم طرحه والإجابة مسجلة', '')+
+  check('s1.wait', c.s1.wait, 'الانتظار المقصود طُبّق قبل رسالة التسليم', 'دقيقة إلى دقيقتين على الأقل قبل "سأسجل الملاحظة"')+
+  '<div class="nx-divider"></div>'+
+  '<button class="nx-btn nx-btn-primary" id="advanceS1Btn" '+(done?'':'disabled')+'>الانتقال إلى المرحلة 2 →</button>'+
+  (done?'':'<div class="nx-hint">أكمل الخطوات الأربع أعلاه لتفعيل الانتقال</div>');
+}
+function tabS2(c){
+  const done = stage2Done(c);
+  const reviewTxt = c.s2.reviewNumber ? 'Review #'+String(c.s2.reviewNumber).padStart(3,'0') : 'يُولَّد تلقائيًا عند تفعيل "التقرير جاهز"';
+  return ''+
+  '<div style="padding:14px 16px; background:var(--surface); border-radius:14px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">'+
+    '<div><div style="font-size:10.5px; color:var(--ink-faint); font-weight:600;">رقم المراجعة</div><div style="font-family:var(--serif); font-weight:600; font-size:16px;">'+reviewTxt+'</div></div>'+
+    '<div class="nx-field" style="margin:0; width:130px;"><label>عدد الصفحات</label><input type="text" data-field="s2.pages" value="'+esc(c.s2.pages)+'" placeholder="مثال: 18"></div>'+
+  '</div>'+
+  check('s2.reportReady', c.s2.reportReady, 'التقرير التنفيذي جاهز', 'بالترتيب: Observation → Behavior → Evidence → Hypothesis → Validation → Metrics')+
+  check('s2.hypothesisDocumented', c.s2.hypothesisDocumented, 'الفرضية الأولى موثقة داخل التقرير', 'بلغة "Hypothesis" وليس "Recommendation"')+
+  check('s2.videoSent', c.s2.videoSent, 'الفيديو / العرض المصاحب تم تسليمه', '')+
+  check('s2.engaged', c.s2.engaged, 'العميل تفاعل مع التسليم', 'شاهد أو رد أو طرح سؤالًا')+
+  '<div class="nx-field-row">'+
+    '<div class="nx-field"><label>تاريخ الإرسال</label><input type="date" data-field="s2.sentAt" value="'+esc(c.s2.sentAt)+'"></div>'+
+    '<div class="nx-field"><label>تاريخ رد العميل (إن وجد)</label><input type="date" data-field="s2.repliedAt" value="'+esc(c.s2.repliedAt)+'"></div>'+
+  '</div>'+
+  '<div class="nx-divider"></div>'+
+  '<button class="nx-btn nx-btn-primary" id="advanceS2Btn" '+(done?'':'disabled')+'>الانتقال إلى المرحلة 3 →</button>'+
+  (done?'':'<div class="nx-hint">فعّل: التقرير جاهز + الفيديو أُرسل + الفرضية موثقة، لتفعيل الانتقال</div>');
+}
+function tabS3(c){
+  const done = stage3Done(c);
+  return ''+
+  check('s3.callBooked', c.s3.callBooked, 'تم حجز المكالمة الاستشارية الأولى', '')+
+  '<div class="nx-field"><label>تاريخ المكالمة</label><input type="date" data-field="s3.callDate" value="'+esc(c.s3.callDate)+'"></div>'+
+  check('s3.callDone', c.s3.callDone, 'المكالمة تمت فعليًا', 'بترتيب: Observation → Behavior → Evidence → Hypothesis → Validation → Recommendation')+
+  '<div class="nx-field"><label>ملاحظات المكالمة</label><textarea data-field="s3.notes" placeholder="أهم ما دار في المكالمة...">'+esc(c.s3.notes)+'</textarea></div>'+
+  '<div class="nx-divider"></div>'+
+  '<button class="nx-btn nx-btn-primary" id="advanceS3Btn" '+(done?'':'disabled')+'>الانتقال إلى المرحلة 4 →</button>'+
+  (done?'':'<div class="nx-hint">فعّل حجز المكالمة وإتمامها لتفعيل الانتقال</div>');
+}
+function tabS4(c){
+  if(c.stage<4) return '<div class="nx-hint">هذا العميل لم يصل بعد إلى المرحلة الرابعة. أكمل المراحل 1 و2 و3 أولًا.</div>';
+  let html = '';
+  html += sectionHead('4.1 — جولة الاستشارة الكاملة وتعزيز تأثير الهالة');
+  html += check('s4.t1.done', c.s4.t1.done, 'تم عرض المنهجية الكاملة وتعزيز عناصر الهالة', 'نفس الغلاف / نفس ترتيب التفكير / نفس اللغة الاستشارية');
+  html += '<div class="nx-field"><label>تاريخ الجولة</label><input type="date" data-field="s4.t1.date" value="'+esc(c.s4.t1.date)+'"></div>';
+  html += '<div class="nx-field"><label>ملاحظات</label><textarea data-field="s4.t1.notes">'+esc(c.s4.t1.notes)+'</textarea></div>';
+  if(c.sub4===1) html += '<button class="nx-btn nx-btn-primary" id="advanceS41Btn" '+(c.s4.t1.done?'':'disabled')+'>بدء التجربة الكاملة (7 أيام) →</button>';
+  html += '<div class="nx-divider"></div>';
+
+  html += sectionHead('4.2 — تفعيل النظام الكامل لمدة 7 أيام');
+  if(c.sub4>=2){
+    html += '<div class="nx-field-row">'+
+      '<div class="nx-field"><label>تاريخ بداية التجربة</label><input type="date" data-field="s4.t2.trialStart" value="'+esc(c.s4.t2.trialStart)+'"></div>'+
+      '<div class="nx-field"><label>تاريخ نهاية التجربة (تلقائي)</label><input type="text" value="'+(c.s4.t2.trialEnd?fmtDate(c.s4.t2.trialEnd):'—')+'" disabled></div>'+
+    '</div>';
+    html += check('s4.t2.activated', c.s4.t2.activated, 'النظام مُفعَّل بالكامل لدى العميل', '');
+    if(c.s4.t2.trialStart){
+      html += '<div class="nx-hint">موعد مكالمة المنتصف المقترح: '+fmtDate(addDaysISO(c.s4.t2.trialStart,3))+' — '+fmtDate(addDaysISO(c.s4.t2.trialStart,4))+'</div>';
+    }
+    if(c.sub4===2){
+      html += '<button class="nx-btn nx-btn-primary" id="advanceS42Btn" '+(c.s4.t2.trialStart?'':'disabled')+' style="margin-top:12px;">تسجيل مكالمة المنتصف →</button>';
+      if(!c.s4.t2.trialStart) html += '<div class="nx-hint">أدخل تاريخ بداية التجربة أولًا لتفعيل الانتقال</div>';
+    }
+  } else { html += '<div class="nx-hint">يُفتح بعد إتمام محطة 4.1</div>'; }
+  html += '<div class="nx-divider"></div>';
+
+  html += sectionHead('4.3 — مكالمة منتصف التجربة (اليوم 3–4)');
+  if(c.sub4>=3){
+    html += '<div class="nx-field"><label>تاريخ المكالمة</label><input type="date" data-field="s4.t3.callDate" value="'+esc(c.s4.t3.callDate)+'"></div>';
+    html += check('s4.t3.done', c.s4.t3.done, 'تمت مكالمة المنتصف', '');
+    html += scoreRow('s4.t3.followUp','المتابعة (Follow-up)', c.s4.t3.followUp);
+    html += scoreRow('s4.t3.trust','الثقة (Trust)', c.s4.t3.trust);
+    html += scoreRow('s4.t3.system','النظام (System)', c.s4.t3.system);
+    html += scoreRow('s4.t3.consultation','الاستشارة (Consultation)', c.s4.t3.consultation);
+    html += trendRow(c.s4.t3.trend);
+    html += '<div class="nx-field"><label>ملاحظات</label><textarea data-field="s4.t3.notes">'+esc(c.s4.t3.notes)+'</textarea></div>';
+    if(c.sub4===3) html += '<button class="nx-btn nx-btn-primary" id="advanceS43Btn" '+(c.s4.t3.done?'':'disabled')+'>الانتقال إلى العقد والإتمام →</button>';
+  } else { html += '<div class="nx-hint">يُفتح بعد بدء التجربة في محطة 4.2</div>'; }
+  html += '<div class="nx-divider"></div>';
+
+  html += sectionHead('4.4 — العقد والإتمام');
+  if(c.sub4>=4){
+    html += check('s4.t4.contractSent', c.s4.t4.contractSent, 'تم إرسال العرض / العقد', '');
+    html += check('s4.t4.signed', c.s4.t4.signed, 'تم التوقيع', '');
+    html += '<div class="nx-field-row">'+
+      '<div class="nx-field"><label>قيمة الصفقة (اختياري)</label><input type="text" data-field="s4.t4.value" value="'+esc(c.s4.t4.value)+'"></div>'+
+      '<div class="nx-field"><label>تاريخ التوقيع</label><input type="date" data-field="s4.t4.signDate" value="'+esc(c.s4.t4.signDate)+'"></div>'+
+    '</div>';
+    html += '<div class="nx-field"><label>ملاحظات الإتمام</label><textarea data-field="s4.t4.notes">'+esc(c.s4.t4.notes)+'</textarea></div>';
+    html += '<button class="nx-btn nx-btn-primary" id="markWonBtn" '+(c.s4.t4.signed?'':'disabled')+'>تأكيد التعاقد وإغلاق الملف كصفقة ناجحة ✓</button>';
+  } else { html += '<div class="nx-hint">يُفتح بعد إتمام مكالمة المنتصف في محطة 4.3</div>'; }
+  return html;
+}
+function tabS5(c){
+  if(c.status!=='won' || !c.s5){
+    return '<div class="nx-empty" style="padding:40px 20px;">'+ICONS.clock+
+      '<h3>لم تبدأ المرحلة 5 بعد</h3>'+
+      '<p>تُفعَّل هذه المرحلة تلقائيًا فور تأكيد التعاقد من محطة 4.4 — دون أي خطوة يدوية إضافية.</p></div>';
+  }
+  ensureS5Days(c);
+  const dayNum = Math.min(s5DayNumber(c), 7);
+  const pct = Math.round((dayNum/7)*100);
+  const completed = c.s5.status==='completed';
+  let html = '';
+  html += '<div class="nx-s5-progress-wrap">'+
+    '<div class="nx-s5-progress-txt">اليوم '+dayNum+' من 7</div>'+
+    '<div class="nx-pbar" style="flex:1;"><div class="nx-pbar-fill" style="width:'+pct+'%; background:'+(completed?'linear-gradient(90deg,#1E9A6B,#2ecf94)':'linear-gradient(90deg,var(--accent),#7C93FF)')+';"></div></div>'+
+    (completed ? '<span class="chip chip-green">اكتملت 7 أيام ✓</span>' : (dayNum>=4?'<span class="chip chip-accent">تجاوز اليوم 4</span>':'<span class="chip chip-neutral">قيد التجربة</span>'))+
+  '</div>';
+  html += '<div class="nx-hint" style="margin-bottom:10px;">تاريخ بداية التجربة: '+fmtDate(c.s5.trialStart)+' — اكتمال اليوم يُحسب تلقائيًا من التاريخ، لا حاجة لتحديثه يدويًا.</div>';
+
+  html += '<div class="nx-s5-daygrid">';
+  for(let i=1;i<=7;i++){
+    const d = c.s5.days[i];
+    const isCurrent = i===dayNum && !completed;
+    const isFilled = (d.value!==''&&d.value!=null);
+    html += '<div class="nx-s5-day'+(isFilled?' filled':'')+(isCurrent?' current':'')+'">'+
+      '<div class="dn">يوم '+i+'</div>'+
+      '<input type="number" inputmode="decimal" data-field="s5.days.'+i+'.value" value="'+esc(d.value)+'" placeholder="—" '+(i>dayNum?'':'')+'>'+
+    '</div>';
+  }
+  html += '</div>';
+  html += '<div class="nx-hint" style="margin-bottom:18px;">أدخل هنا رقم مؤشر يومي واحد متفق عليه لكل متجر (مثال: عدد الطلبات، أو نسبة التحسن %) — المؤشر البياني أسفل يُبنى تلقائيًا من هذه الأرقام فور إدخالها.</div>';
+
+  html += '<div style="height:200px; margin-bottom:22px;"><canvas id="s5DetailChart"></canvas></div>';
+
+  html += sectionHead('نتيجة التردد والمشاكل الملاحظة خلال التجربة');
+  html += '<div class="nx-field"><label>نتيجة التردد (Decision Friction)</label><textarea data-field="s5.hesitationResult" placeholder="هل قلّ تردد العميل النهائي أمام صفحة الدفع؟ بأي مقدار ملحوظ؟">'+esc(c.s5.hesitationResult)+'</textarea></div>';
+  html += '<div class="nx-field"><label>المشاكل التي ظهرت</label><textarea data-field="s5.problems" placeholder="أي عوائق تقنية أو تشغيلية ظهرت خلال التجربة">'+esc(c.s5.problems)+'</textarea></div>';
+  html += '<div class="nx-field"><label>النتيجة الكاملة حتى الآن</label><textarea data-field="s5.fullResult" placeholder="ملخص شامل للأثر الفعلي بالأرقام والملاحظات">'+esc(c.s5.fullResult)+'</textarea></div>';
+  html += '<div class="nx-field"><label>المتوقع (Projection) حتى نهاية اليوم 7</label><textarea data-field="s5.expected" placeholder="التوقّع بناءً على الاتجاه الحالي للأرقام">'+esc(c.s5.expected)+'</textarea></div>';
+  html += '<div class="nx-field"><label>ملاحظات نريد العمل عليها</label><textarea data-field="s5.notesWanted" placeholder="نقاط تحتاج تعديلاً أو متابعة قبل التعاقد النهائي">'+esc(c.s5.notesWanted)+'</textarea></div>';
+
+  html += '<div class="nx-divider"></div>';
+  html += sectionHead('الدفع والإيراد ونسبة العمل من الأرباح');
+  html += '<div class="nx-field-row">'+
+    '<div class="nx-field"><label>طريقة الدفع</label><select data-field="s5.paymentMethod">'+
+      ['','تحويل بنكي','Instapay','فودافون كاش','PayPal','بطاقة ائتمان','أخرى'].map(function(o){ return '<option value="'+esc(o)+'"'+(c.s5.paymentMethod===o?' selected':'')+'>'+(o||'— اختر —')+'</option>'; }).join('')+
+    '</select></div>'+
+    '<div class="nx-field"><label>المبلغ المتفق عليه</label><input type="text" data-field="s5.amount" value="'+esc(c.s5.amount)+'" placeholder="مثال: 15,000 جنيه / شهريًا"></div>'+
+  '</div>'+
+  '<div class="nx-field-row">'+
+    '<div class="nx-field"><label>نسبة العمل من الأرباح (Revenue Share %)</label><input type="text" data-field="s5.revenueSharePct" value="'+esc(c.s5.revenueSharePct)+'" placeholder="مثال: 10%"></div>'+
+    '<div class="nx-field"><label>إجمالي الإيراد مع هذه الشركة حتى الآن</label><input type="text" data-field="s5.totalRevenue" value="'+esc(c.s5.totalRevenue)+'" placeholder="مثال: 45,000 جنيه"></div>'+
+  '</div>';
+  return html;
+}
+function renderS5Chart(c){
+  if(typeof Chart==='undefined' || !c || !c.s5) return;
+  const cv = document.getElementById('s5DetailChart');
+  if(!cv) return;
+  ensureS5Days(c);
+  const labels = [1,2,3,4,5,6,7].map(n=>'يوم '+n);
+  const data = [1,2,3,4,5,6,7].map(n=>{ const v = c.s5.days[n].value; return v===''||v==null ? null : Number(v); });
+  try{
+    if(charts.s5detail) charts.s5detail.destroy();
+    charts.s5detail = new Chart(cv, { type:'line',
+      data:{ labels:labels, datasets:[{ label:'المؤشر اليومي', data:data, borderColor:'#3452FF', backgroundColor:'rgba(52,82,255,.12)', fill:true, tension:.35, spanGaps:true, pointBackgroundColor:'#3452FF' }] },
+      options:{ plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true, ticks:{precision:0}}, x:{grid:{display:false}} } }
+    });
+  }catch(e){ console.error('renderS5Chart failed', e); }
+}
+function tabNotes(c){
+  const acts = activity.filter(a=>a.clientId===c.id).slice(0,30);
+  return '<div class="nx-field"><label>ملاحظات عامة</label><textarea data-field="notes" placeholder="أي ملاحظة إضافية عن هذا العميل...">'+esc(c.notes)+'</textarea></div>'+
+  '<div class="nx-divider"></div>'+
+  '<div style="font-size:12px; font-weight:700; color:var(--ink-faint); margin-bottom:10px;">سجل النشاط الكامل لهذا العميل</div>'+
+  (acts.length ? acts.map(function(a){ return '<div class="nx-activity"><div class="nx-activity-dot"></div><div><div class="nx-activity-txt">'+esc(a.text)+'</div><div class="nx-activity-time">'+timeAgo(a.ts)+'</div></div></div>'; }).join('') : '<div style="font-size:12px; color:var(--ink-faint);">لا يوجد نشاط مسجل بعد لهذا العميل — سيظهر هنا كل تحديث فور حفظه.</div>');
+}
+
+/* ============================================================
+   CLIENT MODAL — CONTROL
+   ============================================================ */
+let saveTimer = null;
+function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveClients, 700); }
+
+function currentEditingClient(){ return isNewClient ? window._draftClient : findClient(editingClientId); }
+
+function renderClientTab(){
+  const c = currentEditingClient(); if(!c) return;
+  if(c.status==='won' && c.s5) s5AutoCheck(c);
+  const body = document.getElementById('clientModalBody');
+  if(currentClientTab==='info') body.innerHTML = tabInfo(c);
+  else if(currentClientTab==='s1') body.innerHTML = tabS1(c);
+  else if(currentClientTab==='s2') body.innerHTML = tabS2(c);
+  else if(currentClientTab==='s3') body.innerHTML = tabS3(c);
+  else if(currentClientTab==='s4') body.innerHTML = tabS4(c);
+  else if(currentClientTab==='s5'){ body.innerHTML = tabS5(c); if(c.status==='won' && c.s5) renderS5Chart(c); }
+  else if(currentClientTab==='notes') body.innerHTML = tabNotes(c);
+}
+function switchClientTab(tab){
+  currentClientTab = tab;
+  document.querySelectorAll('.nx-dtab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab===tab); });
+  renderClientTab();
+}
+function openClientModal(id){
+  isNewClient = !id;
+  editingClientId = id || null;
+  currentClientTab = 'info';
+  if(isNewClient){ window._draftClient = createClient({}); }
+  const c = currentEditingClient();
+  document.getElementById('clientModalTitle').textContent = isNewClient ? 'عميل جديد' : (c.name || 'ملف العميل');
+  document.getElementById('archiveClientBtn').style.display = isNewClient ? 'none' : 'inline-flex';
+  document.getElementById('clientSaveBtn').textContent = isNewClient ? 'إضافة العميل' : 'حفظ وإغلاق';
+  document.querySelectorAll('.nx-dtab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab==='info'); });
+  renderClientTab();
+  document.getElementById('clientModalOverlay').classList.add('open');
+}
+function closeClientModal(){
+  if(isNewClient){
+    const d = window._draftClient;
+    if(d && ((d.name||'').trim() || (d.store||'').trim())){
+      if(!confirm('لديك بيانات عميل جديد لم تُحفظ بعد ("'+(d.name||d.store)+'"). هل تريد إغلاق النافذة والتخلص منها؟')) return;
+    }
+  } else if(saveTimer){
+    /* في انتظار حفظ مؤجَّل (debounce) — نفرّغه فورًا بدل ما نسيبه معلّق ونقفل النافذة */
+    clearTimeout(saveTimer); saveTimer=null; saveClients();
+  }
+  document.getElementById('clientModalOverlay').classList.remove('open');
+  editingClientId=null; isNewClient=false; window._draftClient=null;
+}
+function updateAdvanceButtons(c){
+  const b1=document.getElementById('advanceS1Btn'); if(b1) b1.disabled=!stage1Done(c);
+  const b2=document.getElementById('advanceS2Btn'); if(b2) b2.disabled=!stage2Done(c);
+  const b3=document.getElementById('advanceS3Btn'); if(b3) b3.disabled=!stage3Done(c);
+  const b41=document.getElementById('advanceS41Btn'); if(b41) b41.disabled=!c.s4.t1.done;
+  const b42=document.getElementById('advanceS42Btn'); if(b42) b42.disabled=!c.s4.t2.trialStart;
+  const b43=document.getElementById('advanceS43Btn'); if(b43) b43.disabled=!c.s4.t3.done;
+  const bw=document.getElementById('markWonBtn'); if(bw) bw.disabled=!c.s4.t4.signed;
+}
+function advanceStage(c, from){
+  const now = nowISO();
+  if(from===1){ c.s1.completedAt=now; c.stage=2; logActivity(c,'أكمل المرحلة 1 وانتقل إلى المرحلة 2 · تجربة الاستشارة'); switchClientTab('s2'); }
+  if(from===2){
+    c.s2.completedAt=now;
+    if(!c.s2.reviewNumber){ counters.reviewCounter+=1; c.s2.reviewNumber=counters.reviewCounter; saveCounters(); }
+    c.stage=3; logActivity(c,'أكمل المرحلة 2 (Review #'+String(c.s2.reviewNumber).padStart(3,'0')+') وانتقل إلى المرحلة 3'); switchClientTab('s3');
+  }
+  if(from===3){ c.s3.completedAt=now; c.stage=4; c.sub4=1; logActivity(c,'أكمل المرحلة 3 وأتمّ المكالمة الأولى — دخل المرحلة 4 · أخذ الثقة'); switchClientTab('s4'); }
+  saveClients(); renderAll(); toast('تم تحديث حالة العميل');
+}
+function advance41(c){
+  c.sub4=2;
+  if(!c.s4.t2.trialStart) c.s4.t2.trialStart = todayISO();
+  c.s4.t2.trialEnd = addDaysISO(c.s4.t2.trialStart,7);
+  logActivity(c,'بدأت التجربة الكاملة لمدة 7 أيام (محطة 4.2)');
+  saveClients(); renderClientTab(); renderAll();
+}
+function advance42(c){
+  if(c.s4.t2.trialStart) c.s4.t2.trialEnd = addDaysISO(c.s4.t2.trialStart,7);
+  c.sub4=3;
+  logActivity(c,'انتقل إلى مكالمة منتصف التجربة (محطة 4.3)');
+  saveClients(); renderClientTab(); renderAll();
+}
+function advance43(c){
+  c.sub4=4;
+  const trendTxt = c.s4.t3.trend==='up'?'زاد':c.s4.t3.trend==='down'?'قلّ':'ثابت';
+  logActivity(c,'أتمّ مكالمة المنتصف — اتجاه تأثير التردد: '+trendTxt+' — انتقل إلى محطة العقد (4.4)');
+  saveClients(); renderClientTab(); renderAll();
+}
+function markWon(c){
+  c.status='won';
+  if(!c.s5){ c.s5 = createS5(); } /* بدء المرحلة 5 تلقائيًا — بدون أي تدخل يدوي */
+  const totalDays = daysDiff(c.createdAt, todayISO());
+  const withinTarget = totalDays>=CONVERSION_TARGET_MIN-3 && totalDays<=CONVERSION_TARGET_MAX; /* هامش تسامح بسيط قبل الحد الأدنى */
+  logActivity(c,'تم توقيع العقد — الملف أُغلق كصفقة ناجحة ✓ (خلال '+daysText(totalDays)+' من أول تواصل) — بدأت المرحلة 5 تلقائيًا: التجربة المجانية 7 أيام'+(totalDays>CONVERSION_TARGET_MAX?' — تنبيه: تجاوز هدف التحويل (6-9 أيام)':''));
+  saveClients(); closeClientModal(); renderAll();
+  toast(withinTarget ? 'تهانينا — صفقة جديدة موقّعة ضمن هدف 6-9 أيام ✓' : 'تهانينا — صفقة جديدة موقّعة (تجاوزت هدف الأيام المقدّر)');
+}
+/* يتحقق تلقائيًا إن كانت المرحلة 5 اكتملت (اليوم 7) ويُحدّث الحالة دون أي زر يدوي */
+function s5DayNumber(c){
+  if(!c.s5 || !c.s5.trialStart) return 0;
+  const n = daysDiff(c.s5.trialStart, todayISO()) + 1;
+  return Math.max(1, n);
+}
+function s5AutoCheck(c){
+  if(!c.s5 || c.s5.status==='completed') return;
+  if(s5DayNumber(c) >= 7){
+    c.s5.status = 'completed';
+    c.s5.completedAt = nowISO();
+    logActivity(c,'اكتملت المرحلة 5 بالكامل — 7 أيام من التجربة المجانية دون أي تدخل يدوي');
+  }
+}
+
+/* ============================================================
+   EVENT LISTENERS
+   ============================================================ */
+document.getElementById('clientModalBody').addEventListener('change', function(e){
+  const c = currentEditingClient(); if(!c) return;
+  const t = e.target;
+  if(t.matches('[data-field]')){
+    setPath(c, t.dataset.field, t.value);
+    if(t.dataset.field==='s4.t2.trialStart'){
+      c.s4.t2.trialEnd = t.value ? addDaysISO(t.value,7) : '';
+      renderClientTab(); updateAdvanceButtons(c);
+    }
+    if(!isNewClient) scheduleSave();
+  } else if(t.matches('[data-check]')){
+    setPath(c, t.dataset.check, t.checked);
+    const titleEl = t.parentElement.querySelector('.nx-check-title');
+    if(titleEl) titleEl.classList.toggle('done', t.checked);
+    updateAdvanceButtons(c);
+    if(!isNewClient) scheduleSave();
+  }
+});
+document.getElementById('clientModalBody').addEventListener('input', function(e){
+  const c = currentEditingClient(); if(!c) return;
+  const t = e.target;
+  if(t.matches('[data-field]') && (t.tagName==='TEXTAREA' || t.type==='text' || t.type==='number')){
+    setPath(c, t.dataset.field, t.value);
+    if(!isNewClient) scheduleSave();
+    /* المؤشر البياني للمرحلة 5 يتحدّث تلقائيًا فور كتابة قيمة أي يوم — بدون أي زر "تحديث" يدوي */
+    if(t.dataset.field.indexOf('s5.days.')===0) renderS5Chart(c);
+  }
+});
+document.getElementById('clientModalBody').addEventListener('click', function(e){
+  const c = currentEditingClient(); if(!c) return;
+  const scoreDot = e.target.closest('[data-score]');
+  if(scoreDot){ setPath(c, scoreDot.dataset.score, parseInt(scoreDot.dataset.val,10)); renderClientTab(); if(!isNewClient) scheduleSave(); return; }
+  const trendOpt = e.target.closest('[data-trend]');
+  if(trendOpt){ setPath(c, 's4.t3.trend', trendOpt.dataset.trend); renderClientTab(); if(!isNewClient) scheduleSave(); return; }
+  if(e.target.id==='advanceS1Btn'){ advanceStage(c,1); return; }
+  if(e.target.id==='advanceS2Btn'){ advanceStage(c,2); return; }
+  if(e.target.id==='advanceS3Btn'){ advanceStage(c,3); return; }
+  if(e.target.id==='advanceS41Btn'){ advance41(c); return; }
+  if(e.target.id==='advanceS42Btn'){ advance42(c); return; }
+  if(e.target.id==='advanceS43Btn'){ advance43(c); return; }
+  if(e.target.id==='markWonBtn'){ markWon(c); return; }
+});
+document.getElementById('clientTabs').addEventListener('click', function(e){
+  const t = e.target.closest('.nx-dtab'); if(!t) return;
+  switchClientTab(t.dataset.tab);
+});
+document.getElementById('archiveClientBtn').addEventListener('click', function(){
+  const c = currentEditingClient(); if(!c) return;
+  if(!confirm('هل تريد أرشفة هذا العميل؟ سيظهر بحالة "متوقف" في قاعدة العملاء ولن يظهر ضمن القوائم النشطة.')) return;
+  c.status='lost';
+  logActivity(c,'تمت أرشفة العميل (متوقف)');
+  saveClients(); closeClientModal(); renderAll();
+  toast('تمت الأرشفة');
+});
+document.getElementById('clientSaveBtn').addEventListener('click', function(){
+  const c = currentEditingClient(); if(!c) return;
+  if(!c.name.trim()){ toast('أدخل اسم العميل أولًا', true); switchClientTab('info'); return; }
+  const wasNew = isNewClient;
+
+  /* الترتيب هنا مقصود ومهم جدًا لمنع مشكلة "أول عميل ما بيتضاف":
+     1) نحدّث المصفوفة المحلية ونعرض الواجهة فورًا (Optimistic UI) — بحيث
+        يظهر العميل في الشارات والقوائم فورًا بغض النظر عن أي تأخير أو
+        عطل لاحق في الحفظ على الخادم.
+     2) بعد كده وبعده فقط، نستدعي saveClients() *مرة واحدة* (بدل مرتين
+        متزامنتين كما كان الكود القديم يفعل) لأن استدعاءين متزامنين لنفس
+        الدالة كانا يتسابقان على نفس مفتاح التخزين وأحيانًا يسقط أحدهما
+        نتيجة الحفظ الآخر. */
+  if(isNewClient){
+    if(!clients.some(function(x){ return x.id===c.id; })){ clients.push(c); }
+    isNewClient = false;
+    editingClientId = c.id;
+  }
+
+  renderAll(); /* الواجهة تعكس العميل الجديد فورًا حتى لو تأخر أو فشل الحفظ عن بُعد */
+
+  if(wasNew){
+    logActivity(c,'تمت إضافته إلى النظام لأول مرة — بدأ من المرحلة 1');
+  } else {
+    c.lastActivity = nowISO();
+    saveClients();
+  }
+
+  closeClientModal();
+  toast(wasNew ? 'تمت إضافة العميل بنجاح' : 'تم الحفظ');
+});
+document.getElementById('clientCancelBtn').addEventListener('click', closeClientModal);
+document.getElementById('clientModalClose').addEventListener('click', closeClientModal);
+document.getElementById('clientModalOverlay').addEventListener('click', function(e){ if(e.target===this) closeClientModal(); });
+
+document.getElementById('infraList').addEventListener('change', function(e){
+  const sel = e.target.closest('[data-infra]'); if(!sel) return;
+  const item = infra.find(i=>i.id===sel.dataset.infra);
+  if(item){ item.s = sel.value; saveInfra(); renderInfra(); if(currentView==='metrics') renderMetrics(); }
+});
+
+document.body.addEventListener('click', function(e){
+  const opener = e.target.closest('[data-open-client]');
+  if(opener){ openClientModal(opener.dataset.openClient); }
+});
+/* إتاحة التفعيل بلوحة المفاتيح (Enter / مسافة) لكل عنصر تفاعلي مخصص
+   غير أزرار حقيقية أصلًا (بطاقات العميل، صفوف الجدول، نقاط التقييم، خيارات الاتجاه) */
+document.body.addEventListener('keydown', function(e){
+  if(e.key!=='Enter' && e.key!==' ') return;
+  const el = e.target.closest('[data-open-client],[data-score],[data-trend]');
+  if(el && el.getAttribute('tabindex')==='0'){
+    e.preventDefault();
+    el.click();
+  }
+});
+document.querySelectorAll('.nx-nav-item').forEach(function(a){
+  a.addEventListener('click', function(){ setView(a.dataset.view); });
+});
+document.querySelectorAll('.nx-vpill').forEach(function(p){
+  p.addEventListener('click', function(){
+    viewerFilter = p.dataset.owner;
+    document.querySelectorAll('.nx-vpill').forEach(function(x){ x.classList.toggle('active', x===p); });
+    renderAll();
+  });
+});
+document.getElementById('addClientBtn').addEventListener('click', function(){ openClientModal(null); });
+document.getElementById('clientSearch').addEventListener('input', renderClientsTable);
+document.getElementById('filterStage').addEventListener('change', renderClientsTable);
+document.getElementById('menuBtn').addEventListener('click', function(){ document.getElementById('sidebar').classList.toggle('open'); });
+document.getElementById('exportBtn').addEventListener('click', function(){
+  const data = { clients:clients, activity:activity, reviews:reviews, counters:counters, infra:infra, exportedAt:nowISO() };
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'nexora-halo-backup-'+todayISO()+'.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('تم تنزيل نسخة احتياطية بصيغة JSON');
+});
+
+/* ============================================================
+   WEEKLY REVIEW MODAL
+   ============================================================ */
+function openReviewModal(){
+  const weekLabel = getWeekLabel(new Date());
+  document.getElementById('reviewModalBody').innerHTML = ''+
+    '<div class="nx-field-row">'+
+      '<div class="nx-field"><label>الأسبوع</label><input type="text" id="rvWeek" value="'+esc(weekLabel)+'"></div>'+
+      '<div class="nx-field"><label>من قام بالتعبئة</label><select id="rvOwner"><option value="alaa">علاء</option><option value="abdo">عبدالرحمن</option></select></div>'+
+    '</div>'+
+    '<div class="nx-field"><label>ما الذي نجح هذا الأسبوع؟</label><textarea id="rvWorked"></textarea></div>'+
+    '<div class="nx-field"><label>ما الذي فشل؟</label><textarea id="rvFailed"></textarea></div>'+
+    '<div class="nx-field"><label>ما السبب في رأيكما؟</label><textarea id="rvReason"></textarea></div>'+
+    '<div class="nx-field"><label>ما التحسين المطلوب؟</label><textarea id="rvImprove"></textarea></div>'+
+    '<div class="nx-field"><label>ما الذي سنوقفه؟</label><textarea id="rvStop"></textarea></div>'+
+    '<div class="nx-field"><label>ما الذي سنضاعفه؟</label><textarea id="rvDouble"></textarea></div>';
+  document.getElementById('reviewModalOverlay').classList.add('open');
+}
+document.getElementById('newReviewBtn').addEventListener('click', openReviewModal);
+document.getElementById('reviewModalClose').addEventListener('click', function(){ document.getElementById('reviewModalOverlay').classList.remove('open'); });
+document.getElementById('reviewCancelBtn').addEventListener('click', function(){ document.getElementById('reviewModalOverlay').classList.remove('open'); });
+document.getElementById('reviewModalOverlay').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('open'); });
+document.getElementById('reviewSaveBtn').addEventListener('click', function(){
+  const weekVal = document.getElementById('rvWeek').value.trim();
+  if(!weekVal){ toast('أدخل اسم الأسبوع أولًا', true); return; }
+  const r = {
+    id:uid('r'), weekLabel:weekVal, filledBy:document.getElementById('rvOwner').value,
+    worked:document.getElementById('rvWorked').value.trim(), failed:document.getElementById('rvFailed').value.trim(),
+    reason:document.getElementById('rvReason').value.trim(), improve:document.getElementById('rvImprove').value.trim(),
+    stop:document.getElementById('rvStop').value.trim(), double:document.getElementById('rvDouble').value.trim(),
+    createdAt:nowISO()
+  };
+  reviews.push(r); saveReviews();
+  document.getElementById('reviewModalOverlay').classList.remove('open');
+  renderReview();
+  toast('تم حفظ المراجعة الأسبوعية');
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+loadState();
+
+})();
+</script>
+</body>
+</html>
